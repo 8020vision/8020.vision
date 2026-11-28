@@ -15,8 +15,8 @@ const disciplines = [
     number: "01",
     title: "Design",
     image: {
-      src: "/illustrations/services/design-window.png",
-      alt: "A pencil inks a triangle on a drafting sheet, framed by op-art stripes.",
+      src: "/illustrations/services/design-card.png",
+      alt: "A cartoon gloved hand sets the 80/20 triangle onto a sheet of op-art stripes.",
     },
     body: "Brands, interfaces and visual systems with one clear idea.",
     link: "Services →",
@@ -26,8 +26,8 @@ const disciplines = [
     number: "02",
     title: "Software",
     image: {
-      src: "/illustrations/services/software-window.png",
-      alt: "A computer monitor shows the triangle's eye, framed by op-art stripes.",
+      src: "/illustrations/services/software-card.png",
+      alt: "A computer monitor shows the 80/20 eye, framed by op-art stripes.",
     },
     body: "Products built around the feature that actually matters.",
     link: "Services →",
@@ -37,8 +37,8 @@ const disciplines = [
     number: "03",
     title: "Events",
     image: {
-      src: "/illustrations/services/events-window.png",
-      alt: "A turntable spins a record under op-art stripes, with music notes overhead.",
+      src: "/illustrations/services/events-card.png",
+      alt: "A turntable tone arm rests on a record that ripples out into op-art stripes.",
     },
     body: "Nights designed for focus: sound, light, crowd.",
     link: "Events →",
@@ -79,12 +79,12 @@ export default function Home() {
       {/* The idea */}
       <Section className="section-y" tone="bone">
         <Image
-          alt="The 80/20 VISION mascot, a stick figure with the triangle eye for a head, stands on a mountain peak seen from behind, pointing at a sunrise ringed with op-art stripes."
+          alt="The 80/20 VISION mascot, a cartoon figure with the triangle eye for a head, stands on a cliff edge and looks through a telescope at a star in a sweep of op-art stripes."
           className="mb-12 h-auto w-full rounded-3xl md:mb-20"
-          height={1040}
+          height={1067}
           sizes="(min-width: 1440px) 1280px, 100vw"
-          src="/illustrations/see-the-20-summit.png"
-          width={2400}
+          src="/illustrations/see-the-20-telescope.png"
+          width={2560}
         />
         <div className="flex flex-col gap-8 lg:flex-row lg:gap-20">
           <div className="flex flex-1 flex-col gap-8 md:gap-5">
@@ -126,12 +126,12 @@ export default function Home() {
         tone="stone"
       >
         <Image
-          alt="The 80/20 VISION mascot rides a rocket diving into an op-art warp tunnel, pointing at the star in its center."
+          alt="The 80/20 VISION mascot rides a rocket through sweeping op-art stripes, pointing ahead at a star."
           className="h-auto w-full rounded-3xl"
-          height={1040}
+          height={1067}
           sizes="(min-width: 1440px) 1280px, 100vw"
-          src="/illustrations/selected-work-rocket.png"
-          width={2400}
+          src="/illustrations/selected-work-rocket-ink.png"
+          width={2560}
         />
         <SectionHeader
           label="03 — Selected work"

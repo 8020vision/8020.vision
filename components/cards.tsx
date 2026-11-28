@@ -19,7 +19,7 @@ export function DisciplineCard({
   body: string;
   link: string;
   href: string;
-  /** 16:10 window picture drawn on Graphite with its own Bone frame. */
+  /** 6:5 illustration with rounded corners baked in on Graphite. */
   image?: { src: string; alt: string };
 }) {
   return (
@@ -31,10 +31,10 @@ export function DisciplineCard({
         <Image
           alt={image.alt}
           className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.02]"
-          height={600}
+          height={869}
           sizes="(min-width: 1440px) 400px, (min-width: 768px) 33vw, 100vw"
           src={image.src}
-          width={960}
+          width={1042}
         />
       ) : null}
       <div className="flex flex-1 flex-col gap-4 px-3 pb-3 pt-2">
