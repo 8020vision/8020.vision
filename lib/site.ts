@@ -134,6 +134,12 @@ export const projects: Project[] = [
     disciplines: ["Music", "Software"],
     hasCaseStudy: true,
     featured: true,
+    image: {
+      src: "/work/atonal/cover.webp",
+      alt: "Atonal cover art: Harmony plays the clarinet on a moonlit stage beside a grinning grand piano",
+      width: 1600,
+      height: 900,
+    },
   },
   {
     slug: "sunset-penthouse",
