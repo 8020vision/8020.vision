@@ -2,7 +2,14 @@ import "@/styles/globals.css";
 import type { Metadata, Viewport } from "next";
 import clsx from "clsx";
 
-import { geistMono, geistSans, instrumentSerif, michroma, unbounded } from "./fonts";
+import {
+  cormorant,
+  geistMono,
+  geistSans,
+  instrumentSerif,
+  michroma,
+  unbounded,
+} from "./fonts";
 
 import { Footer } from "@/components/footer";
 import { Nav } from "@/components/nav";
@@ -34,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         unbounded.variable,
         michroma.variable,
         instrumentSerif.variable,
+        cormorant.variable,
       )}
       lang="en"
     >

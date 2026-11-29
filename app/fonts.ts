@@ -1,6 +1,11 @@
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
-import { Instrument_Serif, Michroma, Unbounded } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  Instrument_Serif,
+  Michroma,
+  Unbounded,
+} from "next/font/google";
 
 export const geistSans = GeistSans;
 export const geistMono = GeistMono;
@@ -24,5 +29,13 @@ export const instrumentSerif = Instrument_Serif({
   weight: ["400"],
   style: ["italic"],
   variable: "--font-instrument-serif",
+  display: "swap",
+});
+
+/** Atonal case study only: the in-game serif from the harmony viewer. */
+export const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500"],
+  variable: "--font-cormorant",
   display: "swap",
 });
