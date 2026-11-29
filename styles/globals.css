@@ -57,3 +57,44 @@ body {
     @apply py-[72px] md:py-[140px];
   }
 }
+
+/* Atonal "Restore the harmony" slider: 2px #776f60 track, filled in brass up to the 14px brass knob. */
+.harmony-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  background: transparent;
+  cursor: pointer;
+}
+.harmony-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(to right, #dbb97b var(--fill, 0%), #776f60 var(--fill, 0%));
+}
+.harmony-range::-moz-range-track {
+  height: 2px;
+  background: #776f60;
+}
+.harmony-range::-moz-range-progress {
+  height: 2px;
+  background: #dbb97b;
+}
+.harmony-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -6px;
+  border: 0;
+  border-radius: 9999px;
+  background: #dbb97b;
+}
+.harmony-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 9999px;
+  background: #dbb97b;
+}
+.harmony-range:focus-visible {
+  outline: 2px solid #dbb97b;
+  outline-offset: 4px;
+}

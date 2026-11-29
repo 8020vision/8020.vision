@@ -19,6 +19,7 @@ const config: Config = {
         display: ["var(--font-unbounded)", "system-ui", "sans-serif"],
         tagline: ["var(--font-michroma)", "system-ui", "sans-serif"],
         accent: ["var(--font-instrument-serif)", "Georgia", "serif"],
+        "serif-display": ["var(--font-cormorant)", "Georgia", "serif"],
       },
       maxWidth: {
         page: "1440px",

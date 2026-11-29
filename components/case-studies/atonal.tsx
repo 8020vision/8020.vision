@@ -2,6 +2,7 @@ import Image from "next/image";
 import clsx from "clsx";
 
 import { Button } from "@/components/button";
+import { HarmonyViewer } from "@/components/case-studies/harmony-viewer";
 import { Section } from "@/components/section";
 import { type Img, type Project } from "@/lib/site";
 
@@ -35,36 +36,21 @@ const characters: Img[] = [
   },
 ];
 
-const moments: { title: string; body: string; img: Img }[] = [
+const beats = [
   {
-    title: "Black & white",
-    body: "Possessed notes dart across the stage. The pair run, jump, and free them.",
-    img: {
-      src: `${base}/auditorium-bw.webp`,
-      alt: "The piano auditorium in black and white",
-      width: 1232,
-      height: 672,
-    },
+    label: "Platforming",
+    title: "Catch the notes.",
+    body: "Run and jump through the auditorium. Each possessed note you free finds its place on the staff.",
   },
   {
-    title: "Soft gray",
-    body: "Rescued notes fly onto the staff. The hard shadows ease as the melody takes shape.",
-    img: {
-      src: `${base}/auditorium-gray.webp`,
-      alt: "The piano auditorium in soft gray as color starts to return",
-      width: 1232,
-      height: 672,
-    },
+    label: "Rhythm battles",
+    title: "Play what you saved.",
+    body: "Perform the score when you reach the piano. Each missing note leaves a gap in your song.",
   },
   {
-    title: "Full harmony",
-    body: "At the grand piano, the pair play the score they saved. Color returns and the instrument joins them.",
-    img: {
-      src: `${base}/auditorium-harmony.webp`,
-      alt: "The piano auditorium in full color, red velvet and warm stage lights",
-      width: 1260,
-      height: 710,
-    },
+    label: "New instruments",
+    title: "Take the music with you.",
+    body: "Free the piano and its sound joins your ensemble. Equip it on the next floor.",
   },
 ];
 
@@ -193,32 +179,40 @@ export function AtonalCaseStudy({
         </div>
       </Section>
 
-      {/* 02 Game design */}
-      <Section
-        className="py-12 md:py-20"
-        innerClassName="flex flex-col gap-6 md:gap-8"
-      >
-        <p className="t-label text-lilac">02 — Game design</p>
-        <h2 className="t-headline">Play the color back in.</h2>
-        <p className="t-body-l max-w-[850px]">
-          We used the same auditorium to test how progress reads at a glance.
-          Black and white gives way to gray, then washed color and pastel,
-          before the room reaches full harmony.
-        </p>
-        <ol className="grid gap-[34px] md:grid-cols-3 md:gap-6">
-          {moments.map((m) => (
-            <li key={m.title} className="flex flex-col gap-3">
-              <Picture
-                className="aspect-[342/158] rounded-[14px] md:aspect-[411/224]"
-                img={m.img}
-                sizes="(min-width: 1440px) 411px, (min-width: 768px) 33vw, 100vw"
-              />
-              <h3 className="t-title text-[22px] md:text-[28px]">{m.title}</h3>
-              <p className="t-body">{m.body}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
+      {/* Gameplay study */}
+      <section className="bg-[#151b1c] text-[#f1e6cd]">
+        <div className="section-x mx-auto flex max-w-page flex-col gap-[19px] pb-12 pt-10 md:gap-[27px] md:pb-[76px] md:pt-16">
+          <p className="font-mono text-[12px] font-medium uppercase leading-[17px] tracking-[0.05em] text-[#dbb97b]">
+            Gameplay study
+          </p>
+          <h2 className="font-display text-[30px] font-bold leading-[38px] md:text-[50px] md:leading-[62px]">
+            Nightmare to harmony
+          </h2>
+          <p className="max-w-[890px] text-[17px] leading-[23px] text-[#cfc5b6] md:text-[20px] md:leading-[27px]">
+            Select a stage to see how the auditorium changes as Harmony and
+            Melody piece the score back together.
+          </p>
+          <HarmonyViewer />
+          <div className="grid gap-6 md:grid-cols-3 md:gap-7">
+            {beats.map((b) => (
+              <div
+                key={b.label}
+                className="flex flex-col gap-[7px] border-t border-[#877456] pt-[7px]"
+              >
+                <p className="font-mono text-[12px] font-medium uppercase leading-[17px] tracking-[0.05em] text-[#dbb97b]">
+                  {b.label}
+                </p>
+                <h3 className="font-serif-display text-[25px] font-medium leading-[34px] md:text-[33px] md:leading-[45px]">
+                  {b.title}
+                </h3>
+                <p className="text-[16px] leading-[22px] text-[#cfc5b6] md:text-[17px] md:leading-[23px]">
+                  {b.body}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* 03 Art direction */}
       <Section
@@ -231,8 +225,8 @@ export function AtonalCaseStudy({
         <p className="t-body-l max-w-[870px]">
           We call the art direction Gothic Whimsey. Heavy ink outlines keep the
           performers readable against velvet curtains, old brass, and deep
-          shadows. Each room gives its instrument a different way to conduct
-          the duet.
+          shadows. Each room gives its instrument a different way to conduct the
+          duet.
         </p>
         <div className="grid gap-8 md:grid-cols-2">
           {encounters.map((e) => (
