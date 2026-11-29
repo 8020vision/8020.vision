@@ -4,6 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 
 import { Button } from "@/components/button";
+import { AtonalCaseStudy } from "@/components/case-studies/atonal";
 import {
   PageHero,
   Placeholder,
@@ -80,6 +81,10 @@ export default function CaseStudyPage({
   const project = caseStudies[index];
   const next = caseStudies[(index + 1) % caseStudies.length];
   const cs = project.caseStudy;
+
+  if (project.slug === "atonal") {
+    return <AtonalCaseStudy next={next} project={project} />;
+  }
 
   return (
     <>
