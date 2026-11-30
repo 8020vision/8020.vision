@@ -9,7 +9,7 @@ import { type Img, type Project } from "@/lib/site";
 /**
  * Atonal case study. Built from Figma "241021 80/20 VISION", page "Work / Atonal"
  * (Desktop 2152:28, Mobile 2152:157). It has its own layout, so it does not use the
- * shared CalMaster-style template in app/work/[slug]/page.tsx.
+ * shared MasterCal-style template in app/work/[slug]/page.tsx.
  */
 
 const base = "/work/atonal";
