@@ -16,9 +16,9 @@ export type Discipline = "Design" | "Software" | "Events" | "Music";
 
 export type Img = { src: string; alt: string; width: number; height: number };
 
-/** Real case study copy. Source of truth: Notion, Marketing > Website > Work > CalMaster. */
+/** Real case study copy. Source of truth: Notion, Marketing > Website > Work > MasterCal. */
 export type CaseStudy = {
-  /** Hero eyebrow, e.g. "CalMaster · Software · 2026". */
+  /** Hero eyebrow, e.g. "MasterCal · Software · 2026". */
   label: string;
   brief: string;
   liveUrl?: string;
@@ -50,27 +50,27 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "calmaster",
-    title: "CalMaster",
-    meta: "CalMaster · Software · In development",
+    slug: "mastercal",
+    title: "MasterCal",
+    meta: "MasterCal · Software · In development",
     line: "Every LA night worth going to, straight into your own calendar.",
     disciplines: ["Software"],
     hasCaseStudy: true,
     featured: true,
     image: {
-      src: "/work/calmaster/card.webp",
-      alt: "CalMaster Explore view: LA venue map above a week of events, Nov 30 to Dec 6",
+      src: "/work/mastercal/card.webp",
+      alt: "MasterCal Explore view: LA venue map above a week of events, Nov 30 to Dec 6",
       width: 1600,
       height: 1200,
     },
     caseStudy: {
-      label: "CalMaster · Software · 2026 · In development",
+      label: "MasterCal · Software · 2026 · In development",
       brief:
-        "Finding a good night out in LA means checking venue sites, ticket apps and feeds, then typing it all into your calendar by hand. CalMaster is our own launch: one public calendar of LA music events that goes straight into yours.",
-      liveUrl: "https://calmaster.vercel.app/",
+        "Finding a good night out in LA means checking venue sites, ticket apps and feeds, then typing it all into your calendar by hand. MasterCal is our own launch: one public calendar of LA music events that goes straight into yours.",
+      liveUrl: "https://mastercal.vercel.app/",
       cover: {
-        src: "/work/calmaster/cover.webp",
-        alt: "CalMaster Explore view: the LA venue map above a week of events, Nov 30 to Dec 6",
+        src: "/work/mastercal/cover.webp",
+        alt: "MasterCal Explore view: the LA venue map above a week of events, Nov 30 to Dec 6",
         width: 2560,
         height: 1440,
       },
@@ -88,7 +88,7 @@ export const projects: Project[] = [
         },
         {
           title: "Save, then subscribe.",
-          body: "Favorites and custom calendars live in CalMaster. Add one event as a file, or subscribe to a whole calendar and Apple, Google or Outlook pick up changes on their own.",
+          body: "Favorites and custom calendars live in MasterCal. Add one event as a file, or subscribe to a whole calendar and Apple, Google or Outlook pick up changes on their own.",
         },
         {
           title: "Facts you can check.",
@@ -101,13 +101,13 @@ export const projects: Project[] = [
       ],
       images: [
         {
-          src: "/work/calmaster/event.webp",
+          src: "/work/mastercal/event.webp",
           alt: "Event details panel for Andy C at Avalon Hollywood, with source and calendar actions",
           width: 1256,
           height: 960,
         },
         {
-          src: "/work/calmaster/add.webp",
+          src: "/work/mastercal/add.webp",
           alt: "Add this event dialog, choosing Google Calendar, Apple Calendar or Outlook",
           width: 1256,
           height: 960,
@@ -123,7 +123,7 @@ export const projects: Project[] = [
         { value: "0", label: "tickets sold or RSVPs taken, on purpose" },
       ],
       credits:
-        "Credits · 80/20 VISION (own launch) · Design + build: Josh · 2026 · calmaster.vercel.app",
+        "Credits · 80/20 VISION (own launch) · Design + build: Josh · 2026 · mastercal.vercel.app",
     },
   },
   {
