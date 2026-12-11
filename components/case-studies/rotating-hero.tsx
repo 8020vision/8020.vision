@@ -7,9 +7,9 @@ export type HeroFrame = { desktop: string; mobile: string };
 
 /**
  * "Hero artwork · 3s loop" from Figma: start on the first frame, then every
- * 3 seconds dissolve into the next one over 450 ms (ease-in-out), looping back
- * to the start. The frames are stacked so the phones and store badges stay put
- * while the key or note changes. With reduced motion we hold on the first frame.
+ * 3 seconds cut straight to the next one (no transition), looping back to the
+ * start. The frames are stacked so the phones and store badges stay put while
+ * the key or note changes. With reduced motion we hold on the first frame.
  */
 export function RotatingHero({
   frames,
@@ -54,7 +54,7 @@ export function RotatingHero({
           <img
             alt=""
             className={clsx(
-              "absolute inset-0 h-full w-full object-cover transition-opacity duration-[450ms] ease-in-out",
+              "absolute inset-0 h-full w-full object-cover",
               i === index ? "opacity-100" : "opacity-0",
             )}
             decoding="async"

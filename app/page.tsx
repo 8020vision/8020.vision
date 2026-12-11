@@ -76,49 +76,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* The idea */}
-      <Section className="section-y" tone="bone">
-        <Image
-          alt="The 80/20 VISION mascot, a cartoon figure with the triangle eye for a head, stands on a cliff edge and looks through a telescope at a star in a sweep of op-art stripes."
-          className="mb-12 h-auto w-full rounded-3xl md:mb-20"
-          height={1067}
-          sizes="(min-width: 1440px) 1280px, 100vw"
-          src="/illustrations/see-the-20-telescope.png"
-          width={2560}
-        />
-        <div className="flex flex-col gap-8 lg:flex-row lg:gap-20">
-          <div className="flex flex-1 flex-col gap-8 md:gap-5">
-            <p className="t-label text-ultraviolet">01 — The idea</p>
-            <h2 className="font-display text-[44px] font-bold leading-[1.05] tracking-[-0.03em] md:text-[88px] md:leading-none">
-              See the 20%.
-            </h2>
-          </div>
-          <p className="t-body-l lg:w-[480px]">
-            Roughly 80% of results come from 20% of the effort. It is called the
-            Pareto principle, and it is the whole studio. In a product, it is
-            the one feature that matters. In a brand, the one idea. In a night,
-            the one sound. We find it first, then put everything into it.
-          </p>
-        </div>
-      </Section>
-
-      {/* What we do */}
-      <Section
-        className="section-y"
-        innerClassName="flex flex-col gap-8 md:gap-16"
-      >
-        <SectionHeader
-          label="02 — What we do"
-          labelClassName="text-lilac"
-          title="Three disciplines. One habit."
-        />
-        <div className="grid gap-3 md:grid-cols-3 md:gap-5">
-          {disciplines.map((d) => (
-            <DisciplineCard key={d.number} {...d} />
-          ))}
-        </div>
-      </Section>
-
       {/* Selected work */}
       <Section
         className="section-y"
@@ -126,7 +83,7 @@ export default function Home() {
         tone="stone"
       >
         <SectionHeader
-          label="03 — Selected work"
+          label="01 — Selected work"
           labelClassName="text-ultraviolet"
           title="Selected work"
         >
@@ -148,6 +105,49 @@ export default function Home() {
         <Button className="w-full md:hidden" href="/work" variant="outline-ink">
           All work →
         </Button>
+      </Section>
+
+      {/* What we do */}
+      <Section
+        className="section-y"
+        innerClassName="flex flex-col gap-8 md:gap-16"
+      >
+        <SectionHeader
+          label="02 — What we do"
+          labelClassName="text-lilac"
+          title="Three disciplines. One habit."
+        />
+        <div className="grid gap-3 md:grid-cols-3 md:gap-5">
+          {disciplines.map((d) => (
+            <DisciplineCard key={d.number} {...d} />
+          ))}
+        </div>
+      </Section>
+
+      {/* The idea */}
+      <Section className="section-y" tone="bone">
+        <Image
+          alt="The 80/20 VISION mascot, a cartoon figure with the triangle eye for a head, stands on a cliff edge and looks through a telescope at a star in a sweep of op-art stripes."
+          className="mb-12 h-auto w-full rounded-3xl md:mb-20"
+          height={1067}
+          sizes="(min-width: 1440px) 1280px, 100vw"
+          src="/illustrations/see-the-20-telescope.png"
+          width={2560}
+        />
+        <div className="flex flex-col gap-8 lg:flex-row lg:gap-20">
+          <div className="flex flex-1 flex-col gap-8 md:gap-5">
+            <p className="t-label text-ultraviolet">03 — The idea</p>
+            <h2 className="font-display text-[44px] font-bold leading-[1.05] tracking-[-0.03em] md:text-[88px] md:leading-none">
+              See the 20%.
+            </h2>
+          </div>
+          <p className="t-body-l lg:w-[480px]">
+            Roughly 80% of results come from 20% of the effort. It is called the
+            Pareto principle, and it is the whole studio. In a product, it is
+            the one feature that matters. In a brand, the one idea. In a night,
+            the one sound. We find it first, then put everything into it.
+          </p>
+        </div>
       </Section>
 
       {/* Next up */}

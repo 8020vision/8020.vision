@@ -211,7 +211,7 @@ const landmark = (code: string, alt: string): Responsive => {
 export const appStudies: Record<string, AppStudy> = {
   "camelot-trainer": {
     label: "Work  /  Software  /  Harmonic mixing",
-    summary: "For serious DJs who obsess over in-key mixing.",
+    summary: "For DJs who obsess over in-key mixing.",
     lockup: {
       mark: `${ct}/mark.svg`,
       word: "camelot trainer",
