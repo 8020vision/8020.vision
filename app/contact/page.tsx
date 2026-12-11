@@ -1,36 +1,48 @@
 import { Suspense } from "react";
+import Image from "next/image";
 
 import { ContactForm } from "@/components/contact-form";
-import { Section } from "@/components/section";
+import { Eyebrow } from "@/components/section";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Start a project",
-  description: "Tell us what you are working on. One short form, and a clear reply.",
+  description:
+    "Tell us what you are working on. A few sentences is plenty. We typically reply within one business day.",
   path: "/contact",
-  og: "home",
+  og: "start-a-project",
 });
 
 export default function ContactPage() {
   return (
-    <Section innerClassName="grid gap-10 pb-[72px] pt-[100px] md:pb-[160px] md:pt-[150px] lg:grid-cols-[1fr_minmax(0,640px)] lg:gap-x-24 lg:gap-y-0 lg:pt-[193px]">
-      <div className="flex flex-col gap-5 md:gap-7">
-        <p className="t-label text-lilac">Contact</p>
-        <h1 className="t-display max-w-[560px]">Start a project.</h1>
-        <p className="t-body-l max-w-[480px]">
-          Tell us what you are working on. We reply within [two working days].
-        </p>
+    <section className="relative isolate overflow-hidden bg-obsidian">
+      <div aria-hidden className="absolute inset-0 -z-10">
+        <Image
+          fill
+          priority
+          alt=""
+          className="object-cover object-right"
+          sizes="100vw"
+          src="/art/home-desktop.webp"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,11,15,0.93)_0%,rgba(10,11,15,0.86)_55%,rgba(10,11,15,0.67)_100%)]" />
       </div>
-
-      <Suspense>
-        <ContactForm className="lg:row-span-2" />
-      </Suspense>
-
-      <div className="flex flex-col gap-3 lg:pt-12">
-        <p className="t-label">Also</p>
-        {/* TODO: studio email address. */}
-        <p className="t-ui">[email address]</p>
+      <div className="section-x mx-auto grid max-w-page gap-10 pb-20 pt-12 md:pb-[96px] md:pt-[90px] lg:grid-cols-[1fr_696px] lg:gap-x-[40px]">
+        <div className="flex flex-col lg:pt-[1px]">
+          <Eyebrow>Contact / Start a project</Eyebrow>
+          <h1 className="text-gradient mt-5 w-fit pb-2 text-[56px] font-semibold leading-[58px] tracking-[-2.2px] md:text-[88px] md:leading-[91px] md:tracking-[-3.52px]">
+            Start a <br />
+            project.
+          </h1>
+          <p className="mt-6 max-w-[490px] text-[17px] leading-[26px] text-muted md:mt-[42px] md:text-[22px] md:leading-[32px]">
+            Tell us what you are working on. A few sentences is plenty. We
+            typically reply within one business day.
+          </p>
+        </div>
+        <Suspense>
+          <ContactForm />
+        </Suspense>
       </div>
-    </Section>
+    </section>
   );
 }

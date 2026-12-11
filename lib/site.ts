@@ -2,12 +2,11 @@ export const siteConfig = {
   name: "80/20 VISION",
   url: "https://www.8020.vision",
   description:
-    "80/20 VISION is an independent creative studio for design, software and events. We find the vital 20% and obsess over it until it is right.",
-  tagline: "DESIGN · SOFTWARE · EVENTS",
+    "80/20 VISION is an independent design and software studio. We design and build thoughtful digital products for people who want to do things better.",
+  tagline: "DESIGN · SOFTWARE · EVENTS · MUSIC",
   nav: [
     { label: "Work", href: "/work" },
     { label: "Services", href: "/services" },
-    { label: "Events", href: "/events" },
     { label: "About", href: "/about" },
   ],
 };
@@ -43,27 +42,22 @@ export type Project = {
   /** Placeholder cards from the design have no case study yet. */
   hasCaseStudy: boolean;
   featured?: boolean;
+  /** Small caps category on product cards, e.g. "MUSIC EDUCATION". */
+  category: string;
+  /** One-line product promise on cards. */
+  tagline: string;
+  /** 44px app icon on product cards. */
+  icon: string;
   /** 4:3 card image for Home and Work. */
   image?: Img;
   caseStudy?: CaseStudy;
 };
 
+/**
+ * Public portfolio, in featured order: Music Notes Trainer, Camelot Trainer, MasterCal.
+ * Atonal is kept private in lib/private.ts and is not published anywhere on the site.
+ */
 export const projects: Project[] = [
-  {
-    slug: "camelot-trainer",
-    title: "Camelot Trainer",
-    meta: "80/20 VISION · Software",
-    line: "A pocket practice deck for the 24 keys of harmonic mixing.",
-    disciplines: ["Software", "Music"],
-    hasCaseStudy: true,
-    featured: true,
-    image: {
-      src: "/work/camelot-trainer/card.webp",
-      alt: "Camelot Trainer: the 8A wheel mark beside iPhones showing the Camelot wheel and a flashcard",
-      width: 1620,
-      height: 1216,
-    },
-  },
   {
     slug: "music-notes-trainer",
     title: "Music Notes Trainer",
@@ -71,12 +65,33 @@ export const projects: Project[] = [
     line: "Sight-reading and ear training for treble and bass clefs.",
     disciplines: ["Software", "Music"],
     hasCaseStudy: true,
+    category: "Music education",
+    tagline: "Learn to read music, one note at a time.",
+    icon: "/products/mnt-icon.webp",
     featured: true,
     image: {
-      src: "/work/music-notes-trainer/card.webp",
-      alt: "Music Notes Trainer: G4 on a treble staff beside iPhones showing a staff prompt and listening practice",
-      width: 1620,
-      height: 1216,
+      src: "/products/mnt-card.webp",
+      alt: "Music Notes Trainer on iPhone: a treble clef prompt and a card swiped right with Got it",
+      width: 1176,
+      height: 734,
+    },
+  },
+  {
+    slug: "camelot-trainer",
+    title: "Camelot Trainer",
+    meta: "80/20 VISION · Software",
+    line: "A pocket practice deck for the 24 keys of harmonic mixing.",
+    disciplines: ["Software", "Music"],
+    hasCaseStudy: true,
+    category: "Harmonic mixing",
+    tagline: "Know your keys. Mix with confidence.",
+    icon: "/products/ct-icon.webp",
+    featured: true,
+    image: {
+      src: "/products/ct-card.webp",
+      alt: "Camelot Trainer on iPhone: the Camelot wheel on 8A and a flashcard",
+      width: 1176,
+      height: 734,
     },
   },
   {
@@ -84,14 +99,17 @@ export const projects: Project[] = [
     title: "MasterCal",
     meta: "MasterCal · Software · In development",
     line: "Every LA night worth going to, straight into your own calendar.",
-    disciplines: ["Software"],
+    disciplines: ["Software", "Events"],
     hasCaseStudy: true,
+    category: "Event discovery",
+    tagline: "Find your next night out.",
+    icon: "/products/mc-icon.webp",
     featured: true,
     image: {
-      src: "/work/mastercal/card.webp",
-      alt: "MasterCal Explore view: LA venue map above a week of events, Nov 30 to Dec 6",
-      width: 1600,
-      height: 1200,
+      src: "/products/mc-card.webp",
+      alt: "MasterCal Explore view: the LA venue map above a week of events",
+      width: 1176,
+      height: 734,
     },
     caseStudy: {
       label: "MasterCal · Software · 2026 · In development",
@@ -99,10 +117,10 @@ export const projects: Project[] = [
         "Finding a good night out in LA means checking venue sites, ticket apps and feeds, then typing it all into your calendar by hand. MasterCal is our own launch: one public calendar of LA music events that goes straight into yours.",
       liveUrl: "https://mastercal.vercel.app/",
       cover: {
-        src: "/work/mastercal/cover.webp",
-        alt: "MasterCal Explore view: the LA venue map above a week of events, Nov 30 to Dec 6",
-        width: 2560,
-        height: 1440,
+        src: "/work/mastercal/explore.webp",
+        alt: "MasterCal Explore view: the LA venue map above a week of events",
+        width: 2400,
+        height: 1350,
       },
       twenty:
         "Finding the event was never the hard part. Getting it into your own calendar was.",
@@ -131,16 +149,16 @@ export const projects: Project[] = [
       ],
       images: [
         {
-          src: "/work/mastercal/event.webp",
+          src: "/work/mastercal/decision-event.webp",
           alt: "Event details panel for Andy C at Avalon Hollywood, with source and calendar actions",
-          width: 1256,
-          height: 960,
+          width: 1180,
+          height: 902,
         },
         {
-          src: "/work/mastercal/add.webp",
+          src: "/work/mastercal/decision-add.webp",
           alt: "Add this event dialog, choosing Google Calendar, Apple Calendar or Outlook",
-          width: 1256,
-          height: 960,
+          width: 1180,
+          height: 902,
         },
       ],
       resultTitle: "Live in preview. Pilot next.",
@@ -156,25 +174,22 @@ export const projects: Project[] = [
         "Credits · 80/20 VISION (own launch) · Design + build: Josh · 2026 · mastercal.vercel.app",
     },
   },
+];
+
+/** Secondary event listings shown under the product cards on Work. */
+export const eventListings: {
+  label: string;
+  title: string;
+  meta: string;
+  disciplines: Discipline[];
+}[] = [
   {
-    slug: "atonal",
-    title: "Atonal",
-    meta: "Atonal · Game · Music · Pre-production",
-    line: "A hand-drawn co-op game where the notes you collect become the song you play.",
-    disciplines: ["Music", "Software"],
-    hasCaseStudy: true,
-    image: {
-      src: "/work/atonal/cover.webp",
-      alt: "Atonal cover art: Harmony plays the clarinet on a moonlit stage beside a grinning grand piano",
-      width: 1600,
-      height: 900,
-    },
+    label: "Events / Miami",
+    title: "Sunset Penthouse",
+    meta: "Event project",
+    disciplines: ["Events"],
   },
 ];
 
-export const disciplines: Discipline[] = [
-  "Design",
-  "Software",
-  "Events",
-  "Music",
-];
+/** Work page filters (the Games filter was removed with Atonal). */
+export const disciplines: Discipline[] = ["Software", "Events", "Music"];

@@ -1,5 +1,6 @@
 import "@/styles/globals.css";
 import type { Metadata, Viewport } from "next";
+
 import clsx from "clsx";
 
 import {
@@ -30,10 +31,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0b",
+  themeColor: "#0a0b0f",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html
       className={clsx(
@@ -47,9 +52,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       )}
       lang="en"
     >
-      <body className="min-h-screen bg-obsidian font-sans text-bone">
+      <body className="min-h-screen bg-obsidian font-sans text-fg">
         <Nav />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <Footer />
       </body>
     </html>

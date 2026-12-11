@@ -1,6 +1,11 @@
 import { Button } from "@/components/button";
 import { Mark } from "@/components/mark";
-import { CtaBand, MediaCard, Section, SectionHeader } from "@/components/section";
+import {
+  CtaBand,
+  MediaCard,
+  Section,
+  SectionHeader,
+} from "@/components/section";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -8,7 +13,7 @@ export const metadata = pageMetadata({
   description:
     "Nights designed for focus. Sound, light and crowd, tuned until the room locks in. Small rooms, good systems, no noise.",
   path: "/events",
-  og: "events",
+  og: "home",
 });
 
 type UpcomingEvent = {
@@ -61,8 +66,8 @@ export default function EventsPage() {
               Nights designed for focus.
             </h1>
             <p className="t-body-l max-w-[520px]">
-              Sound, light and crowd, tuned until the room locks in. Small rooms, good systems, no
-              noise.
+              Sound, light and crowd, tuned until the room locks in. Small
+              rooms, good systems, no noise.
             </p>
           </div>
         </div>
@@ -73,32 +78,48 @@ export default function EventsPage() {
         className="pb-[72px] pt-[72px] md:pb-[140px] md:pt-[120px]"
         innerClassName="flex flex-col gap-8 md:gap-16"
       >
-        <SectionHeader label="Upcoming" labelClassName="text-lilac" title="Next on the calendar." />
+        <SectionHeader
+          label="Upcoming"
+          labelClassName="text-lilac"
+          title="Next on the calendar."
+        />
         {upcoming.length > 0 ? (
           <ul>
             {upcoming.map((e) => (
               <li
                 key={e.name}
-                className="flex flex-col gap-3 border-t border-bone py-6 md:py-8 lg:flex-row lg:items-center lg:gap-10"
+                className="flex flex-col gap-3 border-t border-line py-6 md:py-8 lg:flex-row lg:items-center lg:gap-10"
               >
                 <h3 className="t-title shrink-0 lg:w-[420px]">{e.name}</h3>
                 <p className="t-label lg:hidden">
                   {e.date} · {e.place}
                 </p>
-                <p className="t-label hidden w-[260px] shrink-0 lg:block">{e.date}</p>
+                <p className="t-label hidden w-[260px] shrink-0 lg:block">
+                  {e.date}
+                </p>
                 <p className="t-body hidden flex-1 lg:block">{e.place}</p>
-                <Button className="mt-2 self-start lg:mt-0 lg:self-auto" href={e.href}>
-                  {e.cta}
-                </Button>
+                {/* Ticket links only show once a real URL is set. */}
+                {e.href !== "#" && (
+                  <Button
+                    className="mt-2 self-start lg:mt-0 lg:self-auto"
+                    href={e.href}
+                  >
+                    {e.cta}
+                  </Button>
+                )}
               </li>
             ))}
           </ul>
         ) : (
-          <div className="flex flex-col gap-5 rounded-3xl border border-dashed border-bone p-6 md:flex-row md:items-center md:justify-between md:p-8">
+          <div className="flex flex-col gap-5 rounded-3xl border border-dashed border-line p-6 md:flex-row md:items-center md:justify-between md:p-8">
             <p className="t-body md:text-[21px]">
               Nothing on the calendar yet. Get the next one first.
             </p>
-            <Button className="self-start md:self-auto" href="#newsletter" variant="outline">
+            <Button
+              className="self-start md:self-auto"
+              href="#newsletter"
+              variant="outline"
+            >
               Join the list
             </Button>
           </div>
@@ -106,11 +127,24 @@ export default function EventsPage() {
       </Section>
 
       {/* Archive */}
-      <Section className="pb-[72px] md:pb-[140px]" innerClassName="flex flex-col gap-8 md:gap-16">
-        <SectionHeader label="Archive" labelClassName="text-lilac" title="Past nights." />
+      <Section
+        className="pb-[72px] md:pb-[140px]"
+        innerClassName="flex flex-col gap-8 md:gap-16"
+      >
+        <SectionHeader
+          label="Archive"
+          labelClassName="text-lilac"
+          title="Past nights."
+        />
         <div className="grid grid-cols-2 gap-x-3 gap-y-6 md:gap-5 lg:grid-cols-4">
           {past.map((p) => (
-            <MediaCard key={p.id} aspect="poster" label="[Poster]" meta={p.meta} title={p.name} />
+            <MediaCard
+              key={p.id}
+              aspect="poster"
+              label="[Poster]"
+              meta={p.meta}
+              title={p.name}
+            />
           ))}
         </div>
       </Section>

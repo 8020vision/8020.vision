@@ -29,10 +29,23 @@ export async function POST(req: Request) {
     message: clean(body.message),
     budget: clean(body.budget),
     timeline: clean(body.timeline),
+    types: Array.isArray(body.types)
+      ? body.types
+          .filter((t): t is string => typeof t === "string")
+          .map((t) => t.trim().slice(0, 40))
+          .slice(0, 8)
+      : [],
   };
 
-  if (!message.name || !message.message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(message.email)) {
-    return NextResponse.json({ error: "Name, email and message are required" }, { status: 400 });
+  if (
+    !message.name ||
+    !message.message ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(message.email)
+  ) {
+    return NextResponse.json(
+      { error: "Name, email and message are required" },
+      { status: 400 },
+    );
   }
 
   const webhook = process.env.CONTACT_WEBHOOK_URL;
@@ -40,12 +53,18 @@ export async function POST(req: Request) {
   if (!webhook) {
     if (process.env.NODE_ENV !== "production") {
       // eslint-disable-next-line no-console
-      console.info("[contact] CONTACT_WEBHOOK_URL is not set. Message:", message);
+      console.info(
+        "[contact] CONTACT_WEBHOOK_URL is not set. Message:",
+        message,
+      );
 
       return NextResponse.json({ ok: true });
     }
 
-    return NextResponse.json({ error: "Contact form is not configured" }, { status: 503 });
+    return NextResponse.json(
+      { error: "Contact form is not configured" },
+      { status: 503 },
+    );
   }
 
   const res = await fetch(webhook, {
@@ -53,12 +72,15 @@ export async function POST(req: Request) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       ...message,
-      text: `New enquiry from ${message.name} <${message.email}> · ${message.topic}\n\n${message.message}\n\nBudget: ${message.budget || "n/a"} · Timeline: ${message.timeline || "n/a"}`,
+      text: `New enquiry from ${message.name} <${message.email}> · ${message.topic || "No topic"}\n\n${message.message}\n\nType of work: ${message.types.join(", ") || "n/a"} · Budget: ${message.budget || "n/a"} · Timeline: ${message.timeline || "n/a"}`,
     }),
   });
 
   if (!res.ok) {
-    return NextResponse.json({ error: "Could not deliver the message" }, { status: 502 });
+    return NextResponse.json(
+      { error: "Could not deliver the message" },
+      { status: 502 },
+    );
   }
 
   return NextResponse.json({ ok: true });
