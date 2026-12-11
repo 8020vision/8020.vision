@@ -4,6 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 
 import { Button } from "@/components/button";
+import { AppCaseStudy, appStudies } from "@/components/case-studies/app-study";
 import { AtonalCaseStudy } from "@/components/case-studies/atonal";
 import {
   PageHero,
@@ -31,7 +32,10 @@ export function generateMetadata({
 
   return pageMetadata({
     title: project.title,
-    description: project.caseStudy?.brief ?? project.line,
+    description:
+      project.caseStudy?.brief ??
+      appStudies[project.slug]?.summary ??
+      project.line,
     path: `/work/${project.slug}`,
     og: "work",
   });
@@ -84,6 +88,10 @@ export default function CaseStudyPage({
 
   if (project.slug === "atonal") {
     return <AtonalCaseStudy next={next} project={project} />;
+  }
+
+  if (project.slug in appStudies) {
+    return <AppCaseStudy project={project} />;
   }
 
   return (

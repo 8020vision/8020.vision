@@ -8,6 +8,7 @@ import {
   geistSans,
   instrumentSerif,
   michroma,
+  syne,
   unbounded,
 } from "./fonts";
 
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         michroma.variable,
         instrumentSerif.variable,
         cormorant.variable,
+        syne.variable,
       )}
       lang="en"
     >
