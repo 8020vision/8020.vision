@@ -20,6 +20,7 @@ const config: Config = {
         tagline: ["var(--font-michroma)", "system-ui", "sans-serif"],
         accent: ["var(--font-instrument-serif)", "Georgia", "serif"],
         "serif-display": ["var(--font-cormorant)", "Georgia", "serif"],
+        app: ["var(--font-syne)", "system-ui", "sans-serif"],
       },
       maxWidth: {
         page: "1440px",
