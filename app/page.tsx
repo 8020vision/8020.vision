@@ -78,10 +78,6 @@ export default function Home() {
             <div className="absolute inset-x-0 top-0 h-[105px] bg-gradient-to-b from-obsidian to-obsidian/0" />
             <PhoneTurntable className="absolute left-1/2 top-[43px] w-[401px] max-w-[110vw] -translate-x-1/2 md:w-[560px]" />
           </div>
-
-          <div className="section-x absolute inset-x-0 top-[688px] hidden lg:block">
-            <div className="h-px bg-line" />
-          </div>
         </div>
       </section>
 
