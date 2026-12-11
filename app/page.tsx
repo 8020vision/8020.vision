@@ -1,147 +1,144 @@
 import Image from "next/image";
 
 import { Button } from "@/components/button";
-import { DisciplineCard, WorkCard } from "@/components/cards";
-import { Glows, HOME_GLOWS } from "@/components/glow";
-import { Mark } from "@/components/mark";
-import { Section, SectionHeader } from "@/components/section";
+import { PhoneTurntable } from "@/components/phone-turntable";
+import { ProductCard } from "@/components/product-card";
+import { ClosingCta, Eyebrow, Section } from "@/components/section";
 import { pageMetadata } from "@/lib/metadata";
-import { projects, siteConfig } from "@/lib/site";
+import { projects } from "@/lib/site";
 
-export const metadata = pageMetadata({ path: "/", og: "home" });
-
-const disciplines = [
-  {
-    number: "01",
-    title: "Design",
-    image: {
-      src: "/illustrations/services/design-card.png",
-      alt: "A cartoon gloved hand sets the 80/20 triangle onto a sheet of op-art stripes.",
-    },
-    body: "Brands, interfaces and visual systems with one clear idea.",
-    link: "Services →",
-    href: "/services#design",
-  },
-  {
-    number: "02",
-    title: "Software",
-    image: {
-      src: "/illustrations/services/software-card.png",
-      alt: "A computer monitor shows the 80/20 eye, framed by op-art stripes.",
-    },
-    body: "Products built around the feature that actually matters.",
-    link: "Services →",
-    href: "/services#software",
-  },
-  {
-    number: "03",
-    title: "Events",
-    image: {
-      src: "/illustrations/services/events-card.png",
-      alt: "A turntable tone arm rests on a record that ripples out into op-art stripes.",
-    },
-    body: "Nights designed for focus: sound, light, crowd.",
-    link: "Events →",
-    href: "/events",
-  },
-];
+export const metadata = pageMetadata({
+  path: "/",
+  og: "home",
+  description:
+    "Less noise. More signal. 80/20 VISION is an independent design and software studio. We design and build thoughtful digital products for people who want to do things better.",
+});
 
 export default function Home() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-obsidian text-bone">
-        <div className="section-x relative mx-auto max-w-page pb-[72px] pt-[80px] lg:min-h-[900px] lg:pb-[120px] lg:pt-0">
-          <div className="relative mx-auto size-[260px] md:size-[420px] lg:absolute lg:right-20 lg:top-[170px] lg:mx-0 lg:size-[min(600px,46vw)]">
-            <Glows glows={HOME_GLOWS} />
-            <Mark className="absolute inset-0" variant="triangle-black" />
-          </div>
-          <div className="relative mt-10 flex max-w-[780px] flex-col gap-5 md:gap-8 lg:mt-0 lg:pt-[250px]">
-            <p className="t-tagline">{siteConfig.tagline}</p>
-            <h1 className="t-hero lg:max-w-[min(780px,50vw)]">
-              Creating culture through cutting-edge technology.
-            </h1>
-            <p className="t-body-l max-w-[560px]">
-              80/20 VISION is an independent creative studio for design,
-              software and events. We find the vital 20% and obsess over it
-              until it is right.
+      {/* 01 / Hero */}
+      <section className="relative isolate overflow-hidden bg-obsidian">
+        <div aria-hidden className="absolute inset-0 -z-10 hidden lg:block">
+          <Image
+            fill
+            priority
+            alt=""
+            className="object-cover"
+            sizes="100vw"
+            src="/art/home-desktop.webp"
+          />
+        </div>
+        <div className="mx-auto max-w-page lg:relative lg:h-[710px]">
+          <div className="section-x flex flex-col gap-4 pt-[46px] lg:gap-[22px] lg:pt-[102px]">
+            <p className="t-label text-[#b694d7]">
+              Independent design &amp; software studio
             </p>
-            <div className="flex flex-wrap gap-[10px] md:gap-3">
-              <Button href="/contact">Start a project ↗</Button>
-              <Button href="/work" variant="outline">
-                See the work
+            <h1 className="text-gradient w-fit pb-1 text-[52px] font-semibold leading-[55px] tracking-[-2.6px] md:text-[80px] md:leading-[78px] md:tracking-[-4px] xl:text-[106px] xl:leading-[102px] xl:tracking-[-5.3px]">
+              Less noise.
+              <br />
+              More signal.
+            </h1>
+            <p className="max-w-[510px] text-[18px] leading-[26px] text-muted lg:text-[22px] lg:leading-[32px]">
+              <span className="md:hidden">
+                Thoughtful digital products for people who want to do things
+                better.
+              </span>
+              <span className="hidden md:inline">
+                We design and build thoughtful digital products for people who
+                want to do things better.
+              </span>
+            </p>
+            <div className="flex flex-wrap gap-3 pt-1 lg:pt-[2px]">
+              <Button arrow className="w-[213px] lg:w-[218px]" href="/work">
+                Explore our work
+              </Button>
+              <Button
+                className="hidden w-[174px] md:inline-flex"
+                href="/about"
+                variant="secondary"
+              >
+                About the studio
               </Button>
             </div>
+          </div>
+
+          {/* Desktop turntable */}
+          <PhoneTurntable className="absolute right-[max(0px,calc(50%-691px))] top-[28px] hidden w-[min(680px,56vw)] lg:block" />
+
+          {/* Mobile and tablet: turntable over the mobile crop of the Obsidian Lens */}
+          <div className="relative mt-6 h-[450px] overflow-hidden md:h-[560px] lg:hidden">
+            <Image
+              fill
+              alt=""
+              className="object-cover object-top"
+              sizes="100vw"
+              src="/art/home-mobile.webp"
+            />
+            <div className="absolute inset-x-0 top-0 h-[105px] bg-gradient-to-b from-obsidian to-obsidian/0" />
+            <PhoneTurntable className="absolute left-1/2 top-[43px] w-[401px] max-w-[110vw] -translate-x-1/2 md:w-[560px]" />
+          </div>
+
+          <div className="section-x absolute inset-x-0 top-[688px] hidden lg:block">
+            <div className="h-px bg-line" />
           </div>
         </div>
       </section>
 
-      {/* Selected work */}
+      {/* 02 / Products */}
       <Section
-        className="section-y"
-        innerClassName="flex flex-col gap-8 md:gap-16"
-        tone="stone"
+        className="pt-[100px] lg:pt-[160px]"
+        innerClassName="flex flex-col"
       >
-        <SectionHeader
-          label="01 — Selected work"
-          labelClassName="text-ultraviolet"
-          title="Selected work"
-        >
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col">
+            <Eyebrow className="text-[#b694d7]">The product collection</Eyebrow>
+            <h2 className="mt-[14px] text-[40px] font-semibold leading-[43px] tracking-[-1.2px] md:mt-[11px] md:text-[49px] md:leading-[54px] md:tracking-[-1.47px]">
+              Built to make <br className="md:hidden" />
+              things click.
+            </h2>
+            <p className="mt-3 text-[16px] leading-[23px] text-muted md:text-[18px] md:leading-[22px]">
+              Focused tools. Distinct identities. One standard of craft.
+            </p>
+          </div>
           <Button
+            arrow
             className="hidden md:inline-flex"
             href="/work"
-            variant="outline-ink"
+            variant="link"
           >
-            All work →
+            See all work
           </Button>
-        </SectionHeader>
-        <div className="grid gap-10 md:grid-cols-3 md:gap-8">
-          {projects
-            .filter((p) => p.featured)
-            .map((p) => (
-              <WorkCard key={p.slug} project={p} />
-            ))}
         </div>
-        <Button className="w-full md:hidden" href="/work" variant="outline-ink">
-          All work →
-        </Button>
-      </Section>
-
-      {/* What we do */}
-      <Section
-        className="section-y"
-        innerClassName="flex flex-col gap-8 md:gap-16"
-      >
-        <SectionHeader
-          label="02 — What we do"
-          labelClassName="text-lilac"
-          title="Three disciplines. One habit."
-        />
-        <div className="grid gap-3 md:grid-cols-3 md:gap-5">
-          {disciplines.map((d) => (
-            <DisciplineCard key={d.number} {...d} />
+        <div className="mt-10 grid gap-12 md:grid-cols-2 md:gap-6 lg:mt-[41px]">
+          {projects.map((p) => (
+            <ProductCard key={p.slug} cta="Explore product" project={p} />
           ))}
         </div>
       </Section>
 
-      {/* The idea */}
-      <Section className="section-y" tone="bone">
-        <Image
-          alt="The 80/20 VISION mascot, a cartoon figure with the triangle eye for a head, stands on a cliff edge and looks through a telescope at a star in a sweep of op-art stripes."
-          className="mb-12 h-auto w-full rounded-3xl md:mb-20"
-          height={1067}
-          sizes="(min-width: 1440px) 1280px, 100vw"
-          src="/illustrations/see-the-20-telescope.png"
-          width={2560}
-        />
-        <div className="flex flex-col gap-8 lg:flex-row lg:gap-20">
-          <div className="flex flex-1 flex-col gap-8 md:gap-5">
-            <p className="t-label text-ultraviolet">03 — The idea</p>
-            <h2 className="font-display text-[44px] font-bold leading-[1.05] tracking-[-0.03em] md:text-[88px] md:leading-none">
+      {/* 03 / The idea */}
+      <Section
+        className="pt-[100px] lg:pt-[160px]"
+        innerClassName="flex flex-col gap-8 lg:gap-[42px]"
+      >
+        <div className="relative aspect-[350/150] overflow-hidden rounded-lg md:aspect-[1312/500]">
+          <Image
+            fill
+            alt="Light refracting through an obsidian lens around a circular iris"
+            className="object-cover"
+            sizes="(min-width: 1440px) 1312px, 100vw"
+            src="/art/prism.webp"
+          />
+        </div>
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+          <div className="flex flex-col gap-4 lg:gap-5">
+            <Eyebrow className="text-[#b694d7]">03 — The idea</Eyebrow>
+            <h2 className="text-[40px] font-semibold leading-[44px] tracking-[-1.6px] md:text-[72px] md:leading-[76px] md:tracking-[-2.88px]">
               See the 20%.
             </h2>
           </div>
-          <p className="t-body-l lg:w-[480px]">
+          <p className="max-w-[515px] text-[16px] leading-[25px] text-soft md:text-[19px] md:leading-[29px]">
             Roughly 80% of results come from 20% of the effort. It is called the
             Pareto principle, and it is the whole studio. In a product, it is
             the one feature that matters. In a brand, the one idea. In a night,
@@ -150,38 +147,54 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* Next up */}
-      <Section className="pt-[72px] md:pt-[140px]">
-        <div className="flex flex-col gap-4 rounded-3xl bg-ultraviolet p-7 md:flex-row md:items-end md:justify-between md:p-16">
-          <div className="flex flex-col gap-4 md:gap-5">
-            <p className="t-label">80/20 VISION presents</p>
-            <h2 className="t-headline">SOUND/SIGHT 001</h2>
-            <p className="t-body-l">
-              [Day, date] · [Venue, city]. Bring your ears.
-            </p>
+      {/* 04 / The studio */}
+      <Section className="pb-[100px] pt-[100px] lg:pb-[144px] lg:pt-[135px]">
+        <div className="grid overflow-hidden rounded-lg border border-[#292730] bg-[linear-gradient(90deg,#101014_0%,#151419_55%,#211e23_100%)] p-5 md:p-0 lg:min-h-[466px] lg:grid-cols-[569px_1fr]">
+          <div className="relative h-[250px] overflow-hidden rounded-md md:h-[360px] md:rounded-none lg:h-auto">
+            <Image
+              fill
+              alt="A precision micrometer in low light"
+              className="object-cover"
+              sizes="(min-width: 1024px) 569px, 100vw"
+              src="/art/micrometer.webp"
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,11,16,0.53)_0%,rgba(12,11,16,0.27)_45%,rgba(12,11,16,0.17)_100%)]" />
           </div>
-          <Button
-            className="self-start md:self-auto"
-            href="/events"
-            variant="ink"
-          >
-            Details ↗
-          </Button>
+          <div className="flex flex-col pt-8 md:p-10 lg:py-12 lg:pl-[61px] lg:pr-12">
+            <Eyebrow>The 80/20 principle</Eyebrow>
+            <h2 className="mt-4 text-[34px] font-semibold leading-[38px] tracking-[-1.2px] md:text-[52px] md:leading-[56px] md:tracking-[-1.56px]">
+              Focus is a <br className="hidden md:block" />
+              creative advantage.
+            </h2>
+            <p className="mt-5 max-w-[610px] text-[16px] leading-[25px] text-[#b7b6bf] md:mt-[31px] md:text-[19px] md:leading-[28px]">
+              We find the small set of decisions that makes the biggest
+              difference. Then we put our energy into making those decisions
+              exceptional.
+            </p>
+            <p className="mt-6 text-[15px] font-medium leading-[20px] text-[#f1eff2] md:mt-[33px] md:text-[16px]">
+              <span className="whitespace-nowrap">01&nbsp; Design</span>
+              <span aria-hidden className="mx-3 text-dim md:mx-5">
+                /
+              </span>
+              <span className="whitespace-nowrap">02&nbsp; Software</span>
+              <span aria-hidden className="mx-3 text-dim md:mx-5">
+                /
+              </span>
+              <span className="whitespace-nowrap">03&nbsp; Events</span>
+            </p>
+            <Button
+              arrow
+              className="mt-8 self-start md:mt-[42px]"
+              href="/about"
+              variant="link"
+            >
+              Get to know us
+            </Button>
+          </div>
         </div>
       </Section>
 
-      {/* Closing call */}
-      <Section innerClassName="flex flex-col items-center gap-5 py-24 text-center md:gap-7 md:py-40">
-        <p className="t-accent text-lilac">too focused for the noise</p>
-        <h2 className="t-headline max-w-[760px]">
-          Have something worth focusing on?
-        </h2>
-        <p className="t-body-l max-w-[600px]">
-          Tell us what you are building. We will tell you what we think matters
-          most, usually in the first call.
-        </p>
-        <Button href="/contact">Start a project ↗</Button>
-      </Section>
+      <ClosingCta />
     </>
   );
 }

@@ -1,144 +1,148 @@
 import Image from "next/image";
 
-import { Button } from "@/components/button";
-import { Mark } from "@/components/mark";
-import { Section, SectionHeader } from "@/components/section";
+import { ArtHero, ClosingCta, Eyebrow, Section } from "@/components/section";
 import { pageMetadata } from "@/lib/metadata";
-import portrait from "@/public/josh-worley.jpg";
 
 export const metadata = pageMetadata({
   title: "About",
   description:
-    "80/20 VISION is an independent creative studio for design, software and events, named for the Pareto principle. We exist to find the vital 20%.",
+    "80/20 VISION is an independent studio that designs and builds brands, software and nights out. We help good ideas land by finding the few decisions that matter most.",
   path: "/about",
   og: "about",
 });
 
-const meanings = [
+const crafts = [
   {
-    title: "The eye",
-    body: "Vision and focus. We see what matters before anyone else does.",
+    title: "Design",
+    body: "Brand identity, UI, websites and release artwork. Recent work: Camelot Trainer.",
   },
   {
-    title: "The triangle",
-    body: "The few right decisions that lead to the top. The 20% is the summit.",
+    title: "Software",
+    body: "Apps built around the feature that matters most. Recent work: MasterCal.",
   },
   {
-    title: "The lens",
-    body: "8020 magnified in the iris. Focus made visible.",
+    title: "Events & sound",
+    body: "Nights and releases we produce ourselves, from the sound to the poster.",
   },
 ];
 
-const habits = [
+const promises = [
   {
-    title: "Say less.",
-    body: "Clear thinking makes clear decisions. Short briefs, short meetings, plain words.",
+    title: "Focus first.",
+    body: "We name the 20% that makes the project work and agree on it before we build.",
   },
   {
-    title: "Sweat the detail.",
-    body: "Twelve rounds to get the iris right. That is normal here.",
+    title: "Craft over volume.",
+    body: "We take on fewer projects, so each one gets the detail it deserves.",
+  },
+  {
+    title: "Say less.",
+    body: "Short briefs, short meetings, plain words. Clear thinking makes clear decisions.",
   },
   {
     title: "Leave you stronger.",
-    body: "You get the tools, files and knowledge to run it without us.",
-  },
-  {
-    title: "Keep learning, share it.",
-    body: "We get better every project, and we give what we learn back to the community.",
+    body: "You own the files, the code and the know-how to run it without us.",
   },
 ];
+
+const h2 =
+  "text-[38px] font-semibold leading-[42px] tracking-[-1.14px] md:text-[51px] md:leading-[55px] md:tracking-[-1.53px]";
 
 export default function AboutPage() {
   return (
     <>
-      {/* Hero */}
-      <Section innerClassName="flex flex-col-reverse gap-10 pb-[72px] pt-[100px] md:pb-[120px] md:pt-[150px] lg:flex-row lg:items-center lg:gap-20 lg:pt-[193px]">
-        <div className="flex min-w-0 flex-1 flex-col gap-5 md:gap-7">
-          <p className="t-label text-lilac">About</p>
-          <h1 className="t-display max-w-[700px]">Focus on the vital 20%.</h1>
-          <p className="t-body max-w-[620px] md:text-[21px]">
-            80/20 VISION is an independent creative studio for design, software and events.
-            The name comes from the Pareto principle: roughly 80% of results come from 20% of the
-            effort. We exist to find that 20%, whether it is the one feature that makes a product,
-            the one sound that makes a night, or the one idea that makes a brand.
-          </p>
-        </div>
-        <Mark
-          className="mx-auto size-[240px] shrink-0 md:size-[360px] lg:mx-0 lg:size-[min(480px,34vw)]"
-          variant="triangle"
-        />
-      </Section>
+      <ArtHero
+        art={{
+          desktop: "/art/about-desktop.webp",
+          mobile: "/art/about-mobile.webp",
+        }}
+        intro="80/20 VISION is an independent studio that designs and builds brands, software and nights out. Our mission is to help good ideas land by finding the few decisions that matter most and making them exceptional. We do it for clients, and for our own products."
+        label="About / 80/20 VISION"
+        overlay="linear-gradient(90deg,#0a0b0f 0%,rgba(10,11,15,0.88) 53%,rgba(10,11,15,0.08) 100%)"
+        title={
+          <>
+            Focus on the <br />
+            vital 20%.
+          </>
+        }
+      />
 
-      {/* The mark */}
-      <Section className="section-y" innerClassName="flex flex-col gap-8 md:gap-16" tone="bone">
-        <SectionHeader
-          label="The mark"
-          labelClassName="text-ultraviolet"
-          title="What the eye means."
-        />
-        <div className="grid gap-6 md:grid-cols-3 md:gap-5">
-          {meanings.map((m) => (
-            <div
-              key={m.title}
-              className="flex flex-col gap-3 border-t border-obsidian pt-5 md:gap-[14px] md:pt-7"
-            >
-              <h3 className="t-title text-[22px] md:text-[28px]">{m.title}</h3>
-              <p className="t-body">{m.body}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* How we work */}
-      <Section className="section-y" innerClassName="flex flex-col gap-10 md:gap-20">
-        <div className="flex flex-col gap-[14px] md:gap-5">
-          <p className="t-label text-lilac">The principle</p>
-          <h2 className="t-display max-w-[1100px]">Find the 20%. Make it right. Leave the rest.</h2>
-        </div>
-        <ol className="grid gap-3 md:grid-cols-2 md:gap-5 xl:grid-cols-4">
-          {habits.map((h, i) => (
+      <Section className="py-20 md:py-[96px]" tone="card">
+        <Eyebrow>What we do</Eyebrow>
+        <h2 className={`mt-4 ${h2}`}>Three crafts. One standard.</h2>
+        <ul className="mt-10 grid gap-4 md:mt-[66px] md:grid-cols-3 md:gap-[26px]">
+          {crafts.map((c, i) => (
             <li
-              key={h.title}
-              className="flex flex-col gap-3 rounded-3xl bg-graphite p-6 md:gap-4 md:p-8"
+              key={c.title}
+              className="flex min-h-[150px] flex-col rounded-[14px] border border-line-2 bg-obsidian p-[19px] md:min-h-[184px]"
             >
-              <p className="t-label text-lilac">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="t-title text-[22px] md:text-[28px]">{h.title}</h3>
-              <p className="t-body">{h.body}</p>
+              <span className="t-label text-lavender">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-2 text-[26px] font-semibold leading-[34px] md:text-[30px] md:leading-[39px]">
+                {c.title}
+              </h3>
+              <p className="mt-2 text-[15px] leading-[22px] text-muted md:mt-3 md:text-[16px]">
+                {c.body}
+              </p>
             </li>
           ))}
-        </ol>
+        </ul>
       </Section>
 
-      {/* Founder */}
-      <Section className="section-y" tone="stone">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-20">
-          <div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden rounded-3xl bg-obsidian/[0.08] lg:w-[min(480px,36vw)]">
+      <Section className="py-20 md:py-[96px]">
+        <Eyebrow>Our promise</Eyebrow>
+        <h2 className={`mt-4 ${h2}`}>
+          Find the 20%. Make it right. <br className="hidden md:block" />
+          Leave the rest.
+        </h2>
+        <ul className="mt-10 grid gap-8 md:mt-[84px] md:grid-cols-2 md:gap-x-[42px] md:gap-y-[64px] lg:pr-[64px]">
+          {promises.map((p, i) => (
+            <li
+              key={p.title}
+              className="flex flex-col border-t border-line-2 pt-4"
+            >
+              <span className="t-label text-lavender">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-2 text-[24px] font-semibold leading-[32px] md:text-[27px] md:leading-[35px]">
+                {p.title}
+              </h3>
+              <p className="mt-2 text-[16px] leading-[23px] text-muted md:text-[17px]">
+                {p.body}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section className="py-20 md:py-[96px]" tone="card">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-[112px]">
+          <div className="relative aspect-[384/480] w-full max-w-[384px] shrink-0 overflow-hidden rounded-[12.8px]">
             <Image
               fill
-              alt="Josh Worley, founder of 80/20 VISION"
+              alt="Josh Worley, founder of 80/20 VISION, smiling in a cap and orange-tinted sunglasses"
               className="object-cover"
-              placeholder="blur"
-              sizes="(min-width: 1024px) 480px, 100vw"
-              src={portrait}
+              sizes="384px"
+              src="/about/josh-worley.webp"
             />
           </div>
-          <div className="flex min-w-0 flex-1 flex-col gap-5 md:gap-6">
-            <p className="t-label leading-[1.4] text-ultraviolet">
-              Founder · Design, software, events, music
+          <div className="flex flex-col">
+            <Eyebrow>Founder / CEO</Eyebrow>
+            <h2 className="mt-4 text-[44px] font-semibold leading-[50px] tracking-[-1.5px] md:text-[62px] md:leading-[68px] md:tracking-[-1.86px]">
+              Josh Worley
+            </h2>
+            <p className="mt-5 max-w-[730px] text-[17px] leading-[26px] text-[#b7b6bf] md:text-[20px] md:leading-[29px]">
+              Josh is a designer, developer and product manager with more than
+              ten years in the work and over thirty digital products shipped. He
+              started 80/20 VISION to do fewer things, better. You work with him
+              directly, from the first call to the handover.
             </p>
-            <h2 className="t-headline">Josh Worley</h2>
-            <p className="t-body max-w-[640px] md:text-[21px]">
-              Josh is a designer, developer and product manager with more than ten years in the work
-              and over thirty digital products shipped. He started 80/20 VISION to do fewer things,
-              better, and personally oversees everything the studio makes. Outside client work, he
-              [throws events / makes music / short personal line].
-            </p>
-            <Button className="self-start" href="/contact" variant="ink">
-              Start a project ↗
-            </Button>
           </div>
         </div>
       </Section>
+
+      <ClosingCta />
     </>
   );
 }

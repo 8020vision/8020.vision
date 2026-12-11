@@ -11,9 +11,10 @@ import {
 export const geistSans = GeistSans;
 export const geistMono = GeistMono;
 
+/** MasterCal wordmark: lowercase Unbounded Medium. */
 export const unbounded = Unbounded({
   subsets: ["latin"],
-  weight: ["700"],
+  weight: ["500", "700"],
   variable: "--font-unbounded",
   display: "swap",
 });

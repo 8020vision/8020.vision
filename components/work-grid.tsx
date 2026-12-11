@@ -3,27 +3,39 @@
 import { useState } from "react";
 import clsx from "clsx";
 
-import { WorkCard } from "@/components/cards";
-import { type Discipline, disciplines, projects } from "@/lib/site";
+import { ProductCard, WideProductCard } from "@/components/product-card";
+import {
+  type Discipline,
+  disciplines,
+  eventListings,
+  projects,
+} from "@/lib/site";
 
+/** "02 / Work portfolio": filter chips, case study cards and the secondary event listing. */
 export function WorkGrid() {
-  // Only offer filters that match at least one project.
-  const filters = disciplines.filter((d) => projects.some((p) => p.disciplines.includes(d)));
   const [filter, setFilter] = useState<Discipline | "All">("All");
-  const shown = filter === "All" ? projects : projects.filter((p) => p.disciplines.includes(filter));
+  const match = (d: Discipline[]) => filter === "All" || d.includes(filter);
+  const cards = projects.filter((p) => match(p.disciplines));
+  const pair = cards.filter((p) => p.slug !== "mastercal");
+  const mastercal = cards.find((p) => p.slug === "mastercal");
+  const events = eventListings.filter((e) => match(e.disciplines));
 
   return (
-    <div className="flex flex-col gap-8 md:gap-12">
-      <div aria-label="Filter work" className="flex flex-wrap gap-[10px]" role="group">
-        {(["All", ...filters] as const).map((d) => (
+    <div className="flex flex-col">
+      <div
+        aria-label="Filter work"
+        className="mt-[18px] flex flex-wrap gap-[10px]"
+        role="group"
+      >
+        {(["All", ...disciplines] as const).map((d) => (
           <button
             key={d}
             aria-pressed={filter === d}
             className={clsx(
-              "t-ui rounded-full px-[18px] py-[10px] transition-colors",
+              "focus-ring h-9 rounded-[18px] px-4 text-[13px] font-medium leading-[15px] transition-colors duration-200",
               filter === d
-                ? "bg-obsidian text-bone"
-                : "border border-obsidian text-obsidian hover:bg-obsidian/10",
+                ? "bg-cta text-cta-ink"
+                : "border border-line-2 bg-card text-muted hover:border-[#3a3e4a] hover:text-fg",
             )}
             type="button"
             onClick={() => setFilter(d)}
@@ -32,12 +44,70 @@ export function WorkGrid() {
           </button>
         ))}
       </div>
-      <div className="grid gap-10 md:grid-cols-2 md:gap-8 lg:grid-cols-3 lg:gap-y-12">
-        {shown.map((p) => (
-          <WorkCard key={p.slug} project={p} />
-        ))}
+
+      <p aria-live="polite" className="sr-only">
+        {cards.length + events.length}{" "}
+        {cards.length + events.length === 1 ? "project" : "projects"} shown
+      </p>
+
+      <div className="mt-[26px] flex flex-col gap-12 md:gap-10">
+        {pair.length > 0 && (
+          <div className="grid gap-12 md:grid-cols-2 md:gap-6">
+            {pair.map((p) => (
+              <ProductCard
+                key={p.slug}
+                cta="View case study"
+                ctaTone="orange"
+                project={p}
+              />
+            ))}
+          </div>
+        )}
+        {mastercal && (
+          <>
+            <ProductCard
+              className="lg:hidden"
+              cta="View case study"
+              ctaTone="orange"
+              project={mastercal}
+            />
+            <div className="hidden lg:block">
+              <WideProductCard
+                headline={
+                  <>
+                    Find your next <br />
+                    night out.
+                  </>
+                }
+                project={mastercal}
+              />
+            </div>
+          </>
+        )}
       </div>
-      {shown.length === 0 && <p className="t-body">Nothing here yet.</p>}
+
+      {events.length > 0 && (
+        <ul className="mt-16 md:mt-[96px]">
+          {events.map((e) => (
+            <li
+              key={e.title}
+              className="grid gap-2 border-t border-line-2 pt-[21px] md:grid-cols-[1fr_496px] md:gap-x-6"
+            >
+              <p className="t-label text-lavender md:col-span-2">{e.label}</p>
+              <h3 className="text-[24px] font-semibold leading-[32px] md:text-[28px] md:leading-[36px]">
+                {e.title}
+              </h3>
+              <p className="text-[16px] leading-[21px] text-muted md:self-center">
+                {e.meta}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {cards.length + events.length === 0 && (
+        <p className="t-body mt-10">Nothing here yet.</p>
+      )}
     </div>
   );
 }

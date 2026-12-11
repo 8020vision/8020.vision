@@ -5,7 +5,7 @@ import {
   type HeroFrame,
   RotatingHero,
 } from "@/components/case-studies/rotating-hero";
-import { Section } from "@/components/section";
+import { Eyebrow, Section } from "@/components/section";
 import { type Img, type Project } from "@/lib/site";
 
 /**
@@ -18,6 +18,26 @@ import { type Img, type Project } from "@/lib/site";
 
 type Responsive = { desktop: Img; mobile: Img };
 
+/** "The 20%" landmark cards: an artwork plus either key neighbours (Camelot) or a clef note. */
+type Landmark = {
+  img: Img;
+  label: string;
+  rows?: [string, string][];
+  note?: { name: string; detail: string };
+};
+
+/**
+ * Store links. Leave null until the apps are live: badges only render with a real URL,
+ * so the page never shows a download button that goes nowhere.
+ */
+const storeLinks: Record<
+  string,
+  { appStore?: string; googlePlay?: string } | null
+> = {
+  "camelot-trainer": null,
+  "music-notes-trainer": null,
+};
+
 type AppStudy = {
   label: string;
   summary: string;
@@ -27,14 +47,15 @@ type AppStudy = {
     /** Wordmark size at the mobile hero lockup (desktop is always 96 / 49). */
     mobile: { mark: number; text: number; gap: number };
   };
-  /** Music Notes Trainer opens with a strip of piano keys under the nav. */
-  interlude?: Responsive;
+  /** 160px photographic strip under the nav (CDJ booth, piano keys). */
+  strip: Responsive;
   hero: { label: string; mobileAspect: string; frames: HeroFrame[] };
   description: string[];
   twenty: {
     title: string;
     body: string;
-    cards: Responsive[];
+    tone: string;
+    cards: Landmark[];
   };
   practice: {
     title: string;
@@ -49,23 +70,6 @@ type AppStudy = {
   cta: { title: string; body: string; icon: Img; phone: Img };
   credit: string;
 };
-
-/** Mono eyebrow used throughout these pages: 12px, 0.04em tracking. */
-function Eyebrow({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className: string;
-}) {
-  return (
-    <p
-      className={`whitespace-pre-wrap font-mono text-[12px] font-medium uppercase leading-[1.25] tracking-[0.04em] ${className}`}
-    >
-      {children}
-    </p>
-  );
-}
 
 /** "Camelot Trainer / Horizontal lockup" and its Music Notes Trainer sister. */
 function Lockup({
@@ -94,7 +98,7 @@ function Lockup({
         width={size.mark}
       />
       <span
-        className="whitespace-nowrap font-app font-bold leading-none text-[#f7f7f7]"
+        className="whitespace-nowrap font-app font-bold leading-none text-[#f7f7f7] max-[359px]:!text-[20px]"
         style={{ fontSize: size.text }}
       >
         {word}
@@ -103,55 +107,46 @@ function Lockup({
   );
 }
 
-function ResponsiveImage({
-  img,
-  className,
-  sizes,
-}: {
-  img: Responsive;
-  className?: string;
-  sizes: string;
-}) {
-  return (
-    <div className={className}>
-      <Image
-        alt={img.mobile.alt}
-        className="h-auto w-full md:hidden"
-        height={img.mobile.height}
-        sizes="100vw"
-        src={img.mobile.src}
-        width={img.mobile.width}
-      />
-      <Image
-        alt={img.desktop.alt}
-        className="hidden h-auto w-full md:block"
-        height={img.desktop.height}
-        sizes={sizes}
-        src={img.desktop.src}
-        width={img.desktop.width}
-      />
-    </div>
-  );
-}
+/** Store badges, rendered only for stores with a real listing URL. */
+function StoreBadges({ slug }: { slug: string }) {
+  const links = storeLinks[slug];
 
-/** Store badges exported from Figma "Store download badges". No store links yet. */
-function StoreBadges() {
+  if (!links?.appStore && !links?.googlePlay) return null;
+
   return (
     <div className="flex items-start gap-[11px] md:gap-[15px]">
-      <Image
-        alt="Download on the App Store"
-        className="h-10 w-auto md:h-[60px]"
-        height={180}
-        src="/work/badge-app-store.webp"
-        width={540}
-      />
-      <Image
-        alt="Get it on Google Play"
-        className="h-10 w-auto md:h-[60px]"
-        height={180}
-        src="/work/badge-google-play.webp"
-        width={608}
-      />
+      {links.appStore && (
+        <a
+          className="focus-ring rounded-lg"
+          href={links.appStore}
+          rel="noreferrer"
+          target="_blank"
+        >
+          <Image
+            alt="Download on the App Store"
+            className="h-10 w-auto md:h-[60px]"
+            height={180}
+            src="/work/badge-app-store.webp"
+            width={540}
+          />
+        </a>
+      )}
+      {links.googlePlay && (
+        <a
+          className="focus-ring rounded-lg"
+          href={links.googlePlay}
+          rel="noreferrer"
+          target="_blank"
+        >
+          <Image
+            alt="Get it on Google Play"
+            className="h-10 w-auto md:h-[60px]"
+            height={180}
+            src="/work/badge-google-play.webp"
+            width={608}
+          />
+        </a>
+      )}
     </div>
   );
 }
@@ -169,44 +164,37 @@ const camelotKeys: [string, string][] = [
   ["11B", "A major"],
 ];
 
-const neighbors = (code: string, list: string): Responsive => {
-  const slug = code.toLowerCase();
-  const alt = `Camelot wheel with ${code} selected. From ${code}: ${list}.`;
+const neighbors = (code: string, rows: [string, string][]): Landmark => ({
+  img: {
+    src: `${ct}/wheel-${code.toLowerCase()}.webp`,
+    alt: `Camelot wheel with ${code} selected. From ${code}: ${rows.map((r) => r.join(" ")).join(", ")}.`,
+    width: 416,
+    height: 416,
+  },
+  label: `From ${code}`,
+  rows,
+});
 
-  return {
-    desktop: {
-      src: `${ct}/neighbors-${slug}-desktop.webp`,
-      alt,
-      width: 1248,
-      height: 640,
-    },
-    mobile: {
-      src: `${ct}/neighbors-${slug}-mobile.webp`,
-      alt,
-      width: 684,
-      height: 398,
-    },
-  };
-};
+const landmark = (
+  code: string,
+  clef: string,
+  line: string,
+  alt: string,
+): Landmark => ({
+  img: {
+    src: `${mn}/staff-${code.toLowerCase()}.webp`,
+    alt,
+    width: 470,
+    height: 470,
+  },
+  label: clef,
+  note: { name: code, detail: line },
+});
 
-const landmark = (code: string, alt: string): Responsive => {
-  const slug = code.toLowerCase();
-
-  return {
-    desktop: {
-      src: `${mn}/landmark-${slug}-desktop.webp`,
-      alt,
-      width: 1248,
-      height: 640,
-    },
-    mobile: {
-      src: `${mn}/landmark-${slug}-mobile.webp`,
-      alt,
-      width: 684,
-      height: 352,
-    },
-  };
-};
+const strip = (dir: string, alt: string): Responsive => ({
+  desktop: { src: `${dir}/strip-desktop.webp`, alt, width: 2400, height: 800 },
+  mobile: { src: `${dir}/strip-mobile.webp`, alt, width: 780, height: 160 },
+});
 
 export const appStudies: Record<string, AppStudy> = {
   "camelot-trainer": {
@@ -217,6 +205,7 @@ export const appStudies: Record<string, AppStudy> = {
       word: "camelot trainer",
       mobile: { mark: 40, text: 20.4, gap: 11 },
     },
+    strip: strip(ct, "A Pioneer CDJ booth in low light"),
     hero: {
       label:
         "Camelot Trainer on iPhone: the Camelot wheel and a flashcard, cycling through 8A A minor, 3B D flat major, 9B G major, 5A C minor, 10A B minor, 2B F sharp major and 11B A major",
@@ -233,12 +222,29 @@ export const appStudies: Record<string, AppStudy> = {
     ],
     twenty: {
       title: "Learn one key. Find the rest.",
+      tone: "#292430",
       body: "You don’t have to memorize 24 keys at once. Start at 8A, which is A minor. One step around the wheel gives you 7A and 9A. Switch the letter and you get 8B, its relative major. Those same three moves work from any key, and each step clockwise adds a sharp while each step counterclockwise adds a flat.",
       cards: [
-        neighbors("8A", "7A D minor, 9A E minor, 8B C major"),
-        neighbors("8B", "7B F major, 9B G major, 8A A minor"),
-        neighbors("9B", "8B C major, 10B D major, 9A E minor"),
-        neighbors("7B", "6B B flat major, 8B C major, 7A D minor"),
+        neighbors("8A", [
+          ["7A", "D minor"],
+          ["9A", "E minor"],
+          ["8B", "C major"],
+        ]),
+        neighbors("8B", [
+          ["7B", "F major"],
+          ["9B", "G major"],
+          ["8A", "A minor"],
+        ]),
+        neighbors("9B", [
+          ["8B", "C major"],
+          ["10B", "D major"],
+          ["9A", "E minor"],
+        ]),
+        neighbors("7B", [
+          ["6B", "B♭ major"],
+          ["8B", "C major"],
+          ["7A", "D minor"],
+        ]),
       ],
     },
     practice: {
@@ -319,10 +325,10 @@ export const appStudies: Record<string, AppStudy> = {
         height: 240,
       },
       phone: {
-        src: `${ct}/cta-phone.webp`,
+        src: `${ct}/cta-dark.webp`,
         alt: "Camelot Trainer flashcard for 8A, A minor, swiped right with a Got it stamp",
-        width: 912,
-        height: 960,
+        width: 1184,
+        height: 1280,
       },
     },
     credit: "Product design  /  Visual identity  /  iOS",
@@ -336,20 +342,7 @@ export const appStudies: Record<string, AppStudy> = {
       word: "music notes trainer",
       mobile: { mark: 40, text: 25.5, gap: 15 },
     },
-    interlude: {
-      desktop: {
-        src: `${mn}/piano-desktop.webp`,
-        alt: "",
-        width: 2160,
-        height: 240,
-      },
-      mobile: {
-        src: `${mn}/piano-mobile.webp`,
-        alt: "",
-        width: 780,
-        height: 160,
-      },
-    },
+    strip: strip(mn, "Piano keys in low light"),
     hero: {
       label:
         "Music Notes Trainer on iPhone: a staff flashcard and listening practice, cycling through the notes G, E, A, F, D, B and C on the treble and bass clefs",
@@ -366,14 +359,19 @@ export const appStudies: Record<string, AppStudy> = {
     ],
     twenty: {
       title: "Learn one note. Read the rest.",
+      tone: "#20292b",
       body: "You don’t have to memorize every line and space at once. Start with two landmarks. The treble clef curls around G on the second line. The two dots of the bass clef sit on either side of F on the fourth line. Every other note is a step up or down from one you already know.",
       cards: [
         landmark(
           "G4",
+          "Treble clef",
+          "Second line",
           "Treble clef staff with a quarter note on the second line: G4",
         ),
         landmark(
           "F3",
+          "Bass clef",
+          "Fourth line",
           "Bass clef staff with a quarter note on the fourth line: F3",
         ),
       ],
@@ -456,10 +454,10 @@ export const appStudies: Record<string, AppStudy> = {
         height: 240,
       },
       phone: {
-        src: `${mn}/cta-phone.webp`,
+        src: `${mn}/cta-dark.webp`,
         alt: "Music Notes Trainer flashcard revealing G on the treble clef, swiped right with a Got it stamp",
-        width: 912,
-        height: 960,
+        width: 1184,
+        height: 1280,
       },
     },
     credit: "Product design  /  Visual identity  /  iOS",
@@ -467,7 +465,64 @@ export const appStudies: Record<string, AppStudy> = {
 };
 
 const headline =
-  "font-display text-[31px] font-bold leading-[1.1] tracking-[-0.03em] md:text-[49px]";
+  "text-[32px] font-semibold leading-[1.05] tracking-[-0.04em] text-fg md:text-[49px]";
+
+function LandmarkCard({ card, tone }: { card: Landmark; tone: string }) {
+  return (
+    <div
+      className="flex items-center gap-6 overflow-hidden rounded-lg border border-line p-5 sm:gap-10 md:h-[320px] md:gap-[26px] md:p-0 md:pl-[55px] lg:gap-[26px]"
+      style={{ background: tone }}
+    >
+      <Image
+        alt={card.img.alt}
+        className={clsx(
+          "h-auto shrink-0",
+          card.note
+            ? "w-[120px] sm:w-[160px] md:w-[235px]"
+            : "w-[120px] sm:w-[160px] md:w-[208px]",
+        )}
+        height={card.img.height}
+        sizes="235px"
+        src={card.img.src}
+        width={card.img.width}
+      />
+      <div
+        className={clsx(
+          "flex min-w-0 flex-col",
+          card.note ? "md:ml-[39px]" : "md:ml-[0px]",
+        )}
+      >
+        <p className="font-mono text-[12px] uppercase text-[#b9a6ff]">
+          {card.label}
+        </p>
+        {card.rows && (
+          <dl className="mt-3 grid grid-cols-[auto_1fr] items-baseline gap-x-5 gap-y-2 md:mt-[30px] md:gap-x-[30px] md:gap-y-[21px]">
+            {card.rows.map(([code, name]) => (
+              <div key={code} className="contents">
+                <dt className="font-app text-[20px] font-bold text-[#f2f0eb] md:text-[24px]">
+                  {code}
+                </dt>
+                <dd className="text-[16px] text-muted md:text-[19px]">
+                  {name}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {card.note && (
+          <>
+            <p className="mt-1 font-app text-[40px] font-bold leading-[1.2] text-[#f2f0eb] md:mt-[10px] md:text-[56px]">
+              {card.note.name}
+            </p>
+            <p className="mt-1 text-[16px] text-muted md:mt-[6px] md:text-[19px]">
+              {card.note.detail}
+            </p>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export function AppCaseStudy({ project }: { project: Project }) {
   const s = appStudies[project.slug];
@@ -475,24 +530,30 @@ export function AppCaseStudy({ project }: { project: Project }) {
 
   return (
     <>
-      {s.interlude && (
-        <div className="bg-obsidian pt-[85px] md:pt-[107px]">
-          <ResponsiveImage
-            className="[&_img]:h-20 [&_img]:object-cover md:[&_img]:h-40"
-            img={s.interlude}
-            sizes="100vw"
-          />
-        </div>
-      )}
+      {/* Photographic strip with top and bottom fades */}
+      <div className="relative h-20 overflow-hidden bg-obsidian md:h-40">
+        <Image
+          fill
+          priority
+          alt=""
+          className="object-cover md:hidden"
+          sizes="100vw"
+          src={s.strip.mobile.src}
+        />
+        <Image
+          fill
+          priority
+          alt=""
+          className="hidden object-cover md:block"
+          sizes="100vw"
+          src={s.strip.desktop.src}
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,#0a0a0b_0%,rgba(10,10,11,0)_30%,rgba(10,10,11,0)_70%,#0a0a0b_100%)]" />
+      </div>
 
       {/* Project introduction */}
-      <Section
-        innerClassName={clsx(
-          "flex flex-col gap-6 pb-12 md:gap-10 md:pb-20",
-          s.interlude ? "pt-8 md:pt-[50px]" : "pt-[117px] md:pt-[157px]",
-        )}
-      >
-        <Eyebrow className="text-lilac">{s.label}</Eyebrow>
+      <Section innerClassName="flex flex-col gap-6 pb-12 pt-8 md:gap-10 md:pt-16">
+        <Eyebrow className="text-[#b9a6ff]">{s.label}</Eyebrow>
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-[50px]">
           <Lockup
             as="h1"
@@ -508,7 +569,7 @@ export function AppCaseStudy({ project }: { project: Project }) {
             size={desktopLockup}
             word={s.lockup.word}
           />
-          <p className="whitespace-pre-line text-[17px] leading-[1.42] md:text-[21px] lg:max-w-[489px]">
+          <p className="whitespace-pre-line text-[17px] leading-[1.42] text-[#f2f0eb] md:text-[21px] lg:max-w-[489px]">
             {s.summary}
           </p>
         </div>
@@ -518,7 +579,7 @@ export function AppCaseStudy({ project }: { project: Project }) {
           label={s.hero.label}
           mobileAspect={s.hero.mobileAspect}
         />
-        <div className="flex flex-col gap-[1.42em] text-[17px] leading-[1.42] md:text-[21px] lg:ml-auto lg:w-[780px]">
+        <div className="flex flex-col gap-[1.42em] text-[17px] leading-[1.42] text-[#f2f0eb] md:text-[21px] lg:ml-auto lg:w-[780px]">
           {s.description.map((p) => (
             <p key={p.slice(0, 24)}>{p}</p>
           ))}
@@ -527,39 +588,33 @@ export function AppCaseStudy({ project }: { project: Project }) {
 
       {/* The 20% */}
       <Section
-        className="py-16 md:py-[120px]"
+        className="pb-14 pt-16 md:pb-[84px] md:pt-[100px]"
         innerClassName="flex flex-col gap-6 md:gap-10"
-        tone="bone"
       >
-        <Eyebrow className="text-ultraviolet">The 20%</Eyebrow>
-        <div className="flex flex-col gap-4 md:gap-[22px]">
-          <h2 className={clsx(headline, "lg:max-w-[1000px]")}>
-            {s.twenty.title}
-          </h2>
-          <p className="text-[17px] leading-[1.48] md:text-[21px] lg:max-w-[780px]">
+        <Eyebrow className="text-[#b9a6ff]">The 20%</Eyebrow>
+        <div className="flex flex-col gap-4 md:gap-[22px] lg:max-w-[1000px]">
+          <h2 className={headline}>{s.twenty.title}</h2>
+          <p className="text-[17px] leading-[1.48] text-muted md:text-[20px]">
             {s.twenty.body}
           </p>
         </div>
-        <div className="mt-4 grid gap-4 md:mt-8 md:grid-cols-2 md:gap-8">
+        <div className="mt-4 grid gap-4 md:mt-8 md:gap-8 lg:grid-cols-2">
           {s.twenty.cards.map((card) => (
-            <ResponsiveImage
-              key={card.desktop.src}
-              img={card}
-              sizes="(min-width: 1440px) 624px, 50vw"
-            />
+            <LandmarkCard key={card.img.src} card={card} tone={s.twenty.tone} />
           ))}
         </div>
       </Section>
 
       {/* How it works */}
       <Section
-        className="py-10 md:py-[68px]"
+        className="pb-14 pt-16 md:pb-[84px] md:pt-[100px]"
         innerClassName="flex flex-col gap-[26px] md:gap-8"
+        tone="card"
       >
-        <Eyebrow className="text-lilac">How it works</Eyebrow>
+        <Eyebrow className="text-[#b9a6ff]">How it works</Eyebrow>
         <div className="flex flex-col gap-[14px]">
           <h2 className={headline}>{s.practice.title}</h2>
-          <p className="max-w-[810px] text-[17px] leading-[1.45] text-[#d2d0cf] md:text-[20px]">
+          <p className="max-w-[810px] text-[17px] leading-[1.45] text-muted md:text-[20px]">
             {s.practice.intro}
           </p>
         </div>
@@ -568,16 +623,16 @@ export function AppCaseStudy({ project }: { project: Project }) {
             <li key={step.title} className="flex flex-col gap-3 md:gap-4">
               <Image
                 alt={step.img.alt}
-                className="h-auto w-full"
+                className="h-auto w-full rounded-lg border border-line"
                 height={step.img.height}
                 sizes="(min-width: 1440px) 410px, (min-width: 768px) 33vw, 100vw"
                 src={step.img.src}
                 width={step.img.width}
               />
-              <h3 className="text-[21px] font-medium leading-[1.2] md:text-[25px]">
+              <h3 className="text-[21px] font-medium leading-[1.2] text-fg md:text-[25px]">
                 {step.title}
               </h3>
-              <p className="text-[16px] leading-[1.45] text-[#cbc9c7] md:text-[18px]">
+              <p className="text-[16px] leading-[1.45] text-muted md:text-[18px]">
                 {step.body}
               </p>
             </li>
@@ -587,30 +642,29 @@ export function AppCaseStudy({ project }: { project: Project }) {
 
       {/* Why it works */}
       <Section
-        className="py-10 md:py-[68px]"
+        className="pb-14 pt-16 md:pb-[84px] md:pt-[100px]"
         innerClassName="flex flex-col gap-6 md:gap-[30px]"
-        tone="bone"
       >
-        <Eyebrow className="text-ultraviolet">Why it works</Eyebrow>
+        <Eyebrow className="text-[#b9a6ff]">Why it works</Eyebrow>
         <div className="flex flex-col gap-[14px]">
           <h2 className={headline}>{s.benefits.title}</h2>
-          <p className="max-w-[810px] text-[17px] leading-[1.45] md:text-[20px]">
+          <p className="max-w-[810px] text-[17px] leading-[1.45] text-muted md:text-[20px]">
             {s.benefits.intro}
           </p>
         </div>
-        <ol className="grid gap-7 md:grid-cols-3 md:gap-x-8 md:gap-y-10">
+        <ol className="grid gap-4 md:grid-cols-2 md:gap-[26px] lg:grid-cols-3">
           {s.benefits.items.map((item, i) => (
             <li
               key={item.title}
-              className="flex flex-col gap-[10px] border-t border-obsidian/15 pt-5"
+              className="flex flex-col gap-[10px] rounded-lg border border-line bg-card p-[22px] lg:min-h-[215px]"
             >
-              <Eyebrow className="text-ultraviolet">
+              <Eyebrow className="text-[#b9a6ff]">
                 {String(i + 1).padStart(2, "0")}
               </Eyebrow>
-              <h3 className="text-[21px] font-medium leading-[1.2] md:text-[25px]">
+              <h3 className="text-[21px] font-medium leading-[1.2] text-fg md:text-[25px]">
                 {item.title}
               </h3>
-              <p className="text-[16px] leading-[1.45] text-[#404040] md:text-[18px]">
+              <p className="text-[16px] leading-[1.45] text-muted md:text-[18px]">
                 {item.body}
               </p>
             </li>
@@ -621,48 +675,32 @@ export function AppCaseStudy({ project }: { project: Project }) {
       {/* Download CTA */}
       <Section
         className="overflow-hidden"
-        innerClassName="relative flex flex-col pb-14 pt-14 lg:min-h-[744px] lg:flex-row lg:items-center lg:justify-between lg:py-[72px]"
+        innerClassName="flex flex-col gap-10 pb-14 pt-14 lg:flex-row lg:items-center lg:justify-between lg:gap-20 lg:pb-[84px] lg:pt-[100px]"
       >
-        <div className="lg:absolute lg:left-20 lg:top-[72px]">
+        <div className="flex flex-col gap-[19px] md:gap-[26px] lg:w-[760px]">
           <Lockup
-            className="md:hidden"
             mark={s.lockup.mark}
             size={{
-              mark: 26,
-              text: s.lockup.mobile.text * 0.65,
-              gap: s.lockup.mobile.gap * 0.65,
+              mark: 40,
+              text: s.lockup.mobile.text,
+              gap: s.lockup.mobile.gap * 0.75,
             }}
             word={s.lockup.word}
           />
-          <Lockup
-            className="hidden md:flex"
-            mark={s.lockup.mark}
-            size={s.lockup.mobile}
-            word={s.lockup.word}
-          />
-        </div>
-        <div className="mt-8 flex flex-col gap-[19px] md:mt-12 md:gap-[26px] lg:mt-[55px] lg:w-[760px]">
-          <Image
-            alt={s.cta.icon.alt}
-            className="size-14 md:size-20"
-            height={s.cta.icon.height}
-            src={s.cta.icon.src}
-            width={s.cta.icon.width}
-          />
-          <h2 className="font-display text-[36px] font-bold leading-[1.1] tracking-[-0.03em] md:text-[64px]">
+          <h2 className="text-[40px] font-semibold leading-[1.05] tracking-[-0.04em] text-[#f2f0eb] md:text-[64px]">
             {s.cta.title}
           </h2>
-          <p className="max-w-[700px] text-[17px] leading-[1.45] text-[#d1d1cf] md:text-[20px]">
+          <p className="max-w-[700px] text-[17px] leading-[1.45] text-muted md:text-[20px]">
             {s.cta.body}
           </p>
-          <StoreBadges />
+          <StoreBadges slug={project.slug} />
         </div>
-        <div className="relative mx-auto mt-8 aspect-[440/600] w-full max-w-[342px] lg:mx-0 lg:mt-0 lg:w-[440px] lg:max-w-none">
+        <div className="relative mx-auto aspect-[440/600] w-full max-w-[342px] lg:mx-0 lg:w-[440px] lg:max-w-none">
           <Image
             alt={s.cta.phone.alt}
-            className="absolute left-[-19%] top-[-3.3%] h-auto w-[138%] max-w-none"
+            className="absolute left-[-17.3%] top-[-3.33%] h-auto w-[134.6%] max-w-none"
             height={s.cta.phone.height}
-            sizes="(min-width: 1024px) 608px, 480px"
+            sizes="(min-width: 1024px) 592px, 460px"
             src={s.cta.phone.src}
             width={s.cta.phone.width}
           />
@@ -671,15 +709,15 @@ export function AppCaseStudy({ project }: { project: Project }) {
 
       {/* Project credit */}
       <Section
-        className="py-8 md:py-11"
+        className="py-10 md:py-[64px]"
         innerClassName="flex flex-col gap-3"
-        tone="bone"
+        tone="card"
       >
-        <Eyebrow className="text-ultraviolet">Project credit</Eyebrow>
-        <p className="text-[22px] font-medium leading-[1.2] md:text-[30px]">
+        <Eyebrow className="text-[#b9a6ff]">Project credit</Eyebrow>
+        <p className="text-[22px] font-medium leading-[1.2] text-fg md:text-[30px]">
           Designed by 80/20 VISION LLC.
         </p>
-        <p className="whitespace-pre-wrap text-[14px] leading-[1.45] md:text-[17px]">
+        <p className="whitespace-pre-wrap text-[14px] leading-[1.45] text-muted md:text-[17px]">
           {s.credit}
         </p>
       </Section>
