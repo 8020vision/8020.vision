@@ -50,6 +50,36 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "camelot-trainer",
+    title: "Camelot Trainer",
+    meta: "80/20 VISION · Software",
+    line: "A pocket practice deck for the 24 keys of harmonic mixing.",
+    disciplines: ["Software", "Music"],
+    hasCaseStudy: true,
+    featured: true,
+    image: {
+      src: "/work/camelot-trainer/card.webp",
+      alt: "Camelot Trainer: the 8A wheel mark beside iPhones showing the Camelot wheel and a flashcard",
+      width: 1620,
+      height: 1216,
+    },
+  },
+  {
+    slug: "music-notes-trainer",
+    title: "Music Notes Trainer",
+    meta: "80/20 VISION · Software",
+    line: "Sight-reading and ear training for treble and bass clefs.",
+    disciplines: ["Software", "Music"],
+    hasCaseStudy: true,
+    featured: true,
+    image: {
+      src: "/work/music-notes-trainer/card.webp",
+      alt: "Music Notes Trainer: G4 on a treble staff beside iPhones showing a staff prompt and listening practice",
+      width: 1620,
+      height: 1216,
+    },
+  },
+  {
     slug: "mastercal",
     title: "MasterCal",
     meta: "MasterCal · Software · In development",
@@ -133,50 +163,12 @@ export const projects: Project[] = [
     line: "A hand-drawn co-op game where the notes you collect become the song you play.",
     disciplines: ["Music", "Software"],
     hasCaseStudy: true,
-    featured: true,
     image: {
       src: "/work/atonal/cover.webp",
       alt: "Atonal cover art: Harmony plays the clarinet on a moonlit stage beside a grinning grand piano",
       width: 1600,
       height: 900,
     },
-  },
-  {
-    slug: "camelot-trainer",
-    title: "Camelot Trainer",
-    meta: "80/20 VISION · Software",
-    line: "A pocket practice deck for the 24 keys of harmonic mixing.",
-    disciplines: ["Software", "Music"],
-    hasCaseStudy: true,
-    image: {
-      src: "/work/camelot-trainer/card.webp",
-      alt: "Camelot Trainer: the 8A wheel mark beside iPhones showing the Camelot wheel and a flashcard",
-      width: 1620,
-      height: 1216,
-    },
-  },
-  {
-    slug: "music-notes-trainer",
-    title: "Music Notes Trainer",
-    meta: "80/20 VISION · Software",
-    line: "Sight-reading and ear training for treble and bass clefs.",
-    disciplines: ["Software", "Music"],
-    hasCaseStudy: true,
-    image: {
-      src: "/work/music-notes-trainer/card.webp",
-      alt: "Music Notes Trainer: G4 on a treble staff beside iPhones showing a staff prompt and listening practice",
-      width: 1620,
-      height: 1216,
-    },
-  },
-  {
-    slug: "sunset-penthouse",
-    title: "Sunset Penthouse",
-    meta: "Sunset Penthouse · Events · Miami",
-    line: "[One line to come.]",
-    disciplines: ["Events"],
-    hasCaseStudy: true,
-    featured: true,
   },
 ];
 
