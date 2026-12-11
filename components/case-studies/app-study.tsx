@@ -41,6 +41,8 @@ type AppStudy = {
     intro: string;
     steps: { title: string; body: string; img: Img }[];
   };
+  /** A feature called out under How it works, shown with app screenshots. */
+  feature?: { eyebrow: string; title: string; body: string; images: Img[] };
   benefits: {
     title: string;
     intro: string;
@@ -415,6 +417,25 @@ export const appStudies: Record<string, AppStudy> = {
         },
       ],
     },
+    feature: {
+      eyebrow: "New in Flash Cards",
+      title: "Choose your clef.",
+      body: "Practice treble clef, bass clef, or both in Flash Cards.",
+      images: [
+        {
+          src: `${mn}/flash-cards-clefs-dark.webp`,
+          alt: "Music Notes Trainer Flash Cards screen in dark mode with the clef picker: Treble, Bass and Both buttons, with Both selected",
+          width: 786,
+          height: 532,
+        },
+        {
+          src: `${mn}/flash-cards-clefs-light.webp`,
+          alt: "Music Notes Trainer Flash Cards screen in light mode with the clef picker: Treble, Bass and Both buttons, with Both selected",
+          width: 786,
+          height: 532,
+        },
+      ],
+    },
     benefits: {
       title: "Built to make it stick.",
       intro:
@@ -434,7 +455,7 @@ export const appStudies: Record<string, AppStudy> = {
         },
         {
           title: "Treble, bass or both",
-          body: "Practice the clef you read, or mix them. Useful whether you play piano, guitar, cello, sing in a choir or are just starting out.",
+          body: "Pick Treble, Bass or Both on the Flash Cards screen to practice the clef you read, or mix them. Useful whether you play piano, guitar, cello, sing in a choir or are just starting out.",
         },
         {
           title: "Sharps and flats too",
@@ -583,6 +604,32 @@ export function AppCaseStudy({ project }: { project: Project }) {
             </li>
           ))}
         </ol>
+        {s.feature && (
+          <div className="mt-6 flex flex-col gap-8 border-t border-white/15 pt-10 md:mt-10 md:pt-14 lg:flex-row lg:items-center lg:gap-[26px]">
+            <div className="flex flex-col gap-[14px] lg:w-1/3">
+              <Eyebrow className="text-lilac">{s.feature.eyebrow}</Eyebrow>
+              <h3 className="font-display text-[26px] font-bold leading-[1.1] tracking-[-0.03em] md:text-[36px]">
+                {s.feature.title}
+              </h3>
+              <p className="text-[17px] leading-[1.45] text-[#d2d0cf] md:text-[20px]">
+                {s.feature.body}
+              </p>
+            </div>
+            <div className="grid gap-4 md:grid-cols-2 md:gap-[26px] lg:w-2/3">
+              {s.feature.images.map((img) => (
+                <Image
+                  key={img.src}
+                  alt={img.alt}
+                  className="h-auto w-full rounded-[16px] border border-white/10 md:rounded-[24px]"
+                  height={img.height}
+                  sizes="(min-width: 1440px) 410px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                  src={img.src}
+                  width={img.width}
+                />
+              ))}
+            </div>
+          </div>
+        )}
       </Section>
 
       {/* Why it works */}
