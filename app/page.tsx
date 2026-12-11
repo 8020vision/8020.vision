@@ -125,14 +125,6 @@ export default function Home() {
         innerClassName="flex flex-col gap-8 md:gap-16"
         tone="stone"
       >
-        <Image
-          alt="The 80/20 VISION mascot rides a rocket through sweeping op-art stripes, pointing ahead at a star."
-          className="h-auto w-full rounded-3xl"
-          height={1067}
-          sizes="(min-width: 1440px) 1280px, 100vw"
-          src="/illustrations/selected-work-rocket-ink.png"
-          width={2560}
-        />
         <SectionHeader
           label="03 — Selected work"
           labelClassName="text-ultraviolet"
