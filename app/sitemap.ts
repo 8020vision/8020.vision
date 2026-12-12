@@ -6,15 +6,7 @@ import { projects } from "@/lib/site";
 /** Public routes only. Private work (Atonal) is never listed. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const pages = [
-    "/",
-    "/work",
-    "/services",
-    "/about",
-    "/contact",
-    "/events",
-    "/sound",
-  ];
+  const pages = ["/", "/work", "/services", "/about", "/contact"];
 
   return [
     ...pages.map((p) => ({

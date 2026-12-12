@@ -95,10 +95,8 @@ export function Nav() {
     };
   }, [open]);
 
-  const mobileLinks = [
-    ...(pathname === "/" ? [] : [{ label: "Home", href: "/" }]),
-    ...siteConfig.nav,
-  ];
+  // The logo at the top of the menu links home, so there is no separate Home item.
+  const mobileLinks = siteConfig.nav;
 
   return (
     <>
