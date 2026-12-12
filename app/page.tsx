@@ -29,8 +29,8 @@ export default function Home() {
             src="/art/home-desktop.webp"
           />
         </div>
-        <div className="mx-auto max-w-page lg:relative lg:h-[710px]">
-          <div className="section-x flex flex-col gap-4 pt-[46px] lg:gap-[22px] lg:pt-[102px]">
+        <div className="mx-auto max-w-page lg:relative lg:h-[923px]">
+          <div className="section-x flex flex-col gap-4 pt-[46px] lg:gap-[22px] lg:pt-[209px]">
             <p className="t-label text-[#b694d7]">
               Independent design &amp; software studio
             </p>
@@ -64,7 +64,7 @@ export default function Home() {
           </div>
 
           {/* Desktop turntable */}
-          <PhoneTurntable className="absolute right-[max(0px,calc(50%-691px))] top-[28px] hidden w-[min(680px,56vw)] lg:block" />
+          <PhoneTurntable className="absolute right-[max(0px,calc(50%-691px))] top-[135px] hidden w-[min(680px,56vw)] lg:block" />
 
           {/* Mobile and tablet: turntable over the mobile crop of the Obsidian Lens */}
           <div className="relative mt-6 h-[450px] overflow-hidden md:h-[560px] lg:hidden">
@@ -77,10 +77,6 @@ export default function Home() {
             />
             <div className="absolute inset-x-0 top-0 h-[105px] bg-gradient-to-b from-obsidian to-obsidian/0" />
             <PhoneTurntable className="absolute left-1/2 top-[43px] w-[401px] max-w-[110vw] -translate-x-1/2 md:w-[560px]" />
-          </div>
-
-          <div className="section-x absolute inset-x-0 top-[688px] hidden lg:block">
-            <div className="h-px bg-line" />
           </div>
         </div>
       </section>
